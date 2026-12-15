@@ -34,15 +34,22 @@
     .section{margin-top:30px}
     .section h2{font-size:1.9rem;margin:0 0 8px}
     .gallery-note{color:var(--muted);font-size:.9rem;line-height:1.7}
-    .gallery{position:relative;isolation:isolate;width:min(100%,500px);height:390px;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:150px 150px;gap:12px 5px;padding:8px 2px 0}
-    .gallery:before{content:"";position:absolute;z-index:-1;left:10%;right:10%;bottom:4px;height:190px;background:linear-gradient(72deg,transparent 48.8%,#719b78 49.2%,#719b78 50%,transparent 50.4%),linear-gradient(83deg,transparent 48.8%,#8eaf86 49.2%,#8eaf86 50%,transparent 50.4%),linear-gradient(96deg,transparent 48.8%,#719b78 49.2%,#719b78 50%,transparent 50.4%),linear-gradient(108deg,transparent 48.8%,#8eaf86 49.2%,#8eaf86 50%,transparent 50.4%);background-size:100% 100%;background-repeat:no-repeat}
-    .gallery:after{content:"";position:absolute;z-index:0;left:50%;bottom:5px;width:54px;height:28px;transform:translateX(-50%) rotate(-8deg);border:3px solid #8baed0;border-radius:65% 15% 65% 15%;background:#b9d4ee;box-shadow:14px 5px 0 -2px #d2e3f4,-13px 5px 0 -2px #d2e3f4}
-    .photo{position:relative;z-index:1;align-self:start;justify-self:center;width:100%;max-width:142px;background:#fff;padding:7px 7px 22px;box-shadow:0 8px 24px #527ca333;transform:rotate(var(--tilt));border-radius:2px}
-    .photo:nth-child(1){grid-column:1;grid-row:1;margin-top:24px}.photo:nth-child(2){grid-column:2;grid-row:1;margin-top:0}.photo:nth-child(3){grid-column:3;grid-row:1;margin-top:25px}.photo:nth-child(4){grid-column:1 / 3;grid-row:2;justify-self:center;margin-left:28%}.photo:nth-child(5){grid-column:2 / 4;grid-row:2;justify-self:center;margin-right:28%}
-    .photo img,.photo-placeholder{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:linear-gradient(145deg,#edf6ff,#d7e9fb);color:#86acd4;font-family:"Playfair Display",serif;font-size:2rem}
-    .photo-caption{display:block;margin-top:7px;color:#8a9db1;font-family:"Playfair Display",serif;font-size:.68rem;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    @media(max-width:380px){.gallery{height:350px;grid-template-rows:132px 132px;gap:10px 3px}.photo{max-width:116px;padding:6px 6px 19px}.photo:nth-child(4){margin-left:25%}.photo:nth-child(5){margin-right:25%}}
-    @media(min-width:560px){.gallery{height:420px;grid-template-rows:165px 165px;gap:14px 8px}.photo{max-width:155px;padding:9px 9px 25px}}
+    .gallery{position:relative;isolation:isolate;width:min(100%,520px);margin:28px auto 8px;padding:18px 8px 110px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 9px;align-items:start}
+    .gallery:before{content:"";position:absolute;z-index:-1;left:17%;right:17%;bottom:12px;height:155px;background:linear-gradient(72deg,transparent 48.8%,#719b78 49.2%,#719b78 50%,transparent 50.4%),linear-gradient(83deg,transparent 48.8%,#8eaf86 49.2%,#8eaf86 50%,transparent 50.4%),linear-gradient(96deg,transparent 48.8%,#719b78 49.2%,#719b78 50%,transparent 50.4%),linear-gradient(108deg,transparent 48.8%,#8eaf86 49.2%,#8eaf86 50%,transparent 50.4%);background-size:100% 100%;background-repeat:no-repeat}
+    .gallery:after{content:"";position:absolute;z-index:0;left:50%;bottom:14px;width:64px;height:30px;transform:translateX(-50%) rotate(-8deg);border:3px solid #8baed0;border-radius:65% 15% 65% 15%;background:#b9d4ee;box-shadow:14px 5px 0 -2px #d2e3f4,-13px 5px 0 -2px #d2e3f4}
+    .photo{position:relative;z-index:1;justify-self:center;width:100%;max-width:148px;background:#fff;padding:7px 7px 22px;box-shadow:0 8px 24px #527ca333;border-radius:2px;transform:rotate(var(--tilt));opacity:0;animation:photo-arrive .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--delay,0ms);transition:transform .35s ease,box-shadow .35s ease}
+    .photo:nth-child(3n+2){margin-top:14px}.photo:nth-child(4n){margin-top:5px}.photo:hover{transform:rotate(0deg) translateY(-5px) scale(1.04);box-shadow:0 14px 30px #527ca344}
+    .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#edf6ff}
+    .photo-caption{display:block;margin-top:7px;color:#8a9db1;font-family:"Playfair Display",serif;font-size:.68rem;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+    .envelope:before{transform-origin:top center;transition:transform .65s cubic-bezier(.2,.75,.25,1);backface-visibility:hidden;z-index:1}
+    .envelope-button.is-opening .envelope:before{transform:rotateX(180deg)}
+    .opening-out{animation:opening-out .55s ease forwards}
+    .content-in{animation:content-in .8s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes photo-arrive{from{opacity:0;transform:translateY(28px) rotate(calc(var(--tilt) - 8deg)) scale(.92)}to{opacity:1;transform:translateY(0) rotate(var(--tilt)) scale(1)}}
+    @keyframes opening-out{to{opacity:0;transform:translateY(-12px) scale(.98)}}
+    @keyframes content-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:380px){.gallery{gap:12px 6px;padding-left:2px;padding-right:2px}.photo{padding:6px 6px 19px}.gallery:before{left:12%;right:12%}}
+    @media(min-width:560px){.gallery{grid-template-columns:repeat(5,minmax(0,1fr));gap:17px 10px;padding-bottom:120px}.photo{max-width:130px;padding:8px 8px 24px}}
     .question{margin:34px 0 0;padding:28px 20px;border-radius:18px;background:#e5f1ff}
     .question h2{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.2;margin:8px 0 12px}
     .question p{color:var(--muted);line-height:1.7;font-size:.92rem}
@@ -85,13 +92,7 @@ Dom will add his own words soon. ♡</div>
       <section class="section">
         <h2>Little moments</h2>
         <p class="gallery-note">A few photos, a few memories, and a little space for the moments worth keeping.</p>
-        <div class="gallery" id="gallery" aria-label="A bouquet of Polaroid-style photo memories">
-          <div class="photo" style="--tilt:-8deg"><div class="photo-placeholder">✿</div><span class="photo-caption">a little memory</span></div>
-          <div class="photo" style="--tilt:3deg"><div class="photo-placeholder">♡</div><span class="photo-caption">you, always</span></div>
-          <div class="photo" style="--tilt:9deg"><div class="photo-placeholder">✿</div><span class="photo-caption">favorite moments</span></div>
-          <div class="photo" style="--tilt:-5deg"><div class="photo-placeholder">♡</div><span class="photo-caption">one for keeps</span></div>
-          <div class="photo" style="--tilt:7deg"><div class="photo-placeholder">✿</div><span class="photo-caption">my favorite view</span></div>
-        </div>
+        <div class="gallery" id="gallery" aria-label="A bouquet of Polaroid-style photo memories"></div>
       </section>
       <section class="question">
         <div class="eyebrow">One thing I've been meaning to ask</div>
@@ -109,10 +110,35 @@ Dom will add his own words soon. ♡</div>
   <script>
     const opening = document.getElementById("opening");
     const content = document.getElementById("content");
+    const gallery = document.getElementById("gallery");
+    const memories = ["0d2380c6-5606-444a-bc84-75abdd8e29cephoto.png.jpeg","6d9539f0-34d0-4c60-91b7-59d31a0e8efephoto.png.jpeg","898ddde9-b2cb-4c75-a489-b52643a37663photo.png.jpeg","Messenger_creation_014CA01B-8CBC-4000-805F-F5E5F368CED8.jpeg","Messenger_creation_286FF824-2E00-4874-A493-8A8D14D5050A.jpeg","Messenger_creation_29209475-A14B-409B-AC2F-D09FD6676913.jpeg","Messenger_creation_2B8EA76E-CAB8-4D00-9CCA-5A1EBCC4BB16.jpeg","Messenger_creation_2BD6E769-0023-4BF9-9AEB-7DB643C5FE39.jpeg","Messenger_creation_2D77EA2F-FCB1-4FCC-8C1F-874AE3F2C15D.jpeg","Messenger_creation_330066F9-44AA-4095-B965-EA2F79DE4325.jpeg","Messenger_creation_489285EA-E812-4F68-A097-D24DBC7966C2.jpeg","Messenger_creation_4B077636-0575-45F5-B96E-D7A8490CC462.jpeg","Messenger_creation_4DDA1D03-1C31-4C2F-BE87-A1A25BDA691A.jpeg","Messenger_creation_4E43BF85-23D6-4F1D-8F14-60EBDBA1F0F5.jpeg","Messenger_creation_5970DA0F-74D5-47EA-B5AF-73C5C0C7D6D9.jpeg","Messenger_creation_5AEDB406-DC4B-4D47-BE67-633F603D0F0A.jpeg","Messenger_creation_5F4F94FE-1DB3-425A-B02D-3EBAAFF671CD.jpeg","Messenger_creation_6004090B-0674-44ED-8250-EA4059690426.jpeg","Messenger_creation_64631871-E889-49E4-BC22-A16F620DD506.jpeg","Messenger_creation_6A04C091-B9F4-4EA3-AF79-6B8F0E4DD5B5.jpeg","Messenger_creation_7444084F-939A-4D21-9E78-6705C4E22C17.jpeg","Messenger_creation_7756C127-424B-4B9A-A353-B85FF89A2817.jpeg","Messenger_creation_78DDEB6B-BC81-41AF-B705-5265A507801B.jpeg","Messenger_creation_7C2C9758-2D20-471F-A6F4-E3BFDD17FEDB.jpeg","Messenger_creation_7EACB628-6939-4B63-91E0-00D88C682E5A.jpeg","Messenger_creation_7EF99DB9-A747-4155-9DED-386819D47746.jpeg","Messenger_creation_83DD8857-D777-4EC9-8068-AB7F413769D8.jpeg","Messenger_creation_85F6A52D-1853-494C-8146-FB38412FA214.jpeg","Messenger_creation_88A54CFE-BD5D-4410-8AF3-A55AE54427A3.jpeg","Messenger_creation_912399FC-5E53-4D22-930F-C8B31EB0CF8D.jpeg","Messenger_creation_919D01DB-683B-4015-87F6-D9D94974341F.jpeg","Messenger_creation_93D84B40-B4A1-4F57-9BBA-642DD6C49080.jpeg","Messenger_creation_9A1DFF62-DDD0-426E-9A1D-B189D9FF14D5.jpeg","Messenger_creation_9B6D7C18-47C5-46FB-B240-9FF6E7BD5100.jpeg","Messenger_creation_A1069BC5-7127-4FDD-B74D-DF5054D19325.jpeg","Messenger_creation_A175E20F-6078-4E2D-BA92-FA6185942EEE.jpeg","Messenger_creation_A4D0ACFD-0EA0-4C62-9BCC-592DA0B3FE39.jpeg","Messenger_creation_AB5B50B2-1FF0-4A98-892F-53F6C23B4E4D.jpeg","Messenger_creation_B6DC0BC3-4C28-4C8D-ABB0-01FA5F478F50.jpeg","Messenger_creation_C35B818E-3EA6-4BAF-BF8D-841E818AC2C7.jpeg","Messenger_creation_CAFD4632-85AE-49D6-A7EA-F2E111EE3F39.jpeg","Messenger_creation_CC662481-5BC4-4FF4-900D-A6B00F1002CA.jpeg","Messenger_creation_D9069516-8457-405E-9017-9E0E5F7C6D76.jpeg","Messenger_creation_DED2BA75-4484-4476-A5D8-9D65D4E3D8F9.jpeg","Messenger_creation_EB4F87B1-4FC8-4F0A-9585-81EB6B1A8BAB.jpeg","Messenger_creation_ED6CBE5F-69D9-477C-BC28-9F7B3B79D2AF.jpeg","Messenger_creation_F197D128-95F3-41EE-B4B2-A9CC846AF720.jpeg","e792467b-480d-4911-adc8-dc265bd88c16photo.png.jpeg"];
+    memories.forEach((filename, index) => {
+      const frame = document.createElement("figure");
+      frame.className = "photo";
+      frame.style.setProperty("--tilt", `${[-7, 4, 8, -4, 6, -9, 3][index % 7]}deg`);
+      frame.style.setProperty("--delay", `${Math.min(index * 45, 1100)}ms`);
+      const photo = document.createElement("img");
+      photo.src = "our%20pic/" + encodeURIComponent(filename);
+      photo.alt = "A photo memory " + (index + 1);
+      photo.loading = "lazy";
+      photo.decoding = "async";
+      const caption = document.createElement("figcaption");
+      caption.className = "photo-caption";
+      caption.textContent = "a little memory ♡";
+      frame.append(photo, caption);
+      gallery.append(frame);
+    });
     document.getElementById("openLetter").addEventListener("click", () => {
-      opening.classList.add("hidden");
-      content.classList.remove("hidden");
-      window.scrollTo({top:0,behavior:"smooth"});
+      const envelopeButton = document.getElementById("openLetter");
+      envelopeButton.classList.add("is-opening");
+      opening.classList.add("opening-out");
+      window.setTimeout(() => {
+        opening.classList.add("hidden");
+        opening.classList.remove("opening-out");
+        content.classList.remove("hidden");
+        content.classList.add("content-in");
+        window.scrollTo({top:0,behavior:"smooth"});
+      }, 520);
     });
     document.getElementById("yes").addEventListener("click", () => {
       document.getElementById("response").textContent = "Thank you for giving me this chance, Angeline. I'll do my best to make it meaningful. ♡";
