@@ -86,6 +86,24 @@
     @keyframes seal-beat{0%,100%{transform:translate(-50%,-50%) scale(1)}8%{transform:translate(-50%,-50%) scale(1.1)}16%{transform:translate(-50%,-50%) scale(1)}24%{transform:translate(-50%,-50%) scale(1.07)}32%{transform:translate(-50%,-50%) scale(1)}}
     @keyframes photo-sway{0%,100%{translate:0 0}50%{translate:0 -4px}}
     @media(prefers-reduced-motion:reduce){.envelope,.seal,.photo,body:before,body:after{animation:none!important}}
+
+    .question{position:relative;overflow:hidden;margin-top:48px;padding:38px 22px 32px;border-radius:26px;background:linear-gradient(155deg,#f8fbff 0%,#e6f2ff 52%,#d8eaff 100%);border:1px solid #c8def4;box-shadow:0 22px 55px #527ca326,inset 0 0 0 7px #ffffff70}
+    .question:before,.question:after{content:"✿";position:absolute;color:#8fb6df;opacity:.5;font-size:clamp(3.2rem,12vw,5rem);line-height:1;pointer-events:none}
+    .question:before{left:-9px;top:-12px;transform:rotate(-22deg)}
+    .question:after{right:-8px;bottom:-17px;transform:rotate(18deg)}
+    .question-flower{position:relative;width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#ffffffbd;border:1px solid #c8def4;box-shadow:0 8px 24px #527ca322;color:#719fcf;font-size:2.25rem;animation:flower-turn 18s linear infinite}
+    .question-kicker{font-family:"Playfair Display",serif;font-style:italic;font-size:1.08rem;color:#7397bd;letter-spacing:.02em}
+    .question h2{max-width:440px;margin:14px auto 14px;font-size:clamp(2.15rem,9vw,3.15rem);line-height:1.12;color:#345f8d;text-wrap:balance}
+    .question-copy{max-width:390px;margin:0 auto!important;color:#6c86a2!important;font-size:.96rem!important;line-height:1.9!important}
+    .question-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:23px auto;color:#8aadd2;font-size:.95rem}
+    .question-divider:before,.question-divider:after{content:"";width:48px;height:1px;background:#b9d2eb}
+    .actions{position:relative;z-index:1;gap:12px;margin-top:22px}
+    .choice{min-height:48px;padding:13px 20px;border-color:#b6cee8;background:#ffffffd9;font-size:.9rem}
+    .choice.primary{background:linear-gradient(135deg,#7eaddb,#5f91c7);border-color:#6e9dce;box-shadow:0 9px 22px #6799cf45}
+    .response{position:relative;z-index:1;max-width:390px;margin:22px auto 0;padding:13px 15px;border-radius:14px;background:#ffffffa8;color:#416b98;font-size:1.18rem;line-height:1.7}
+    .response:empty{display:none}
+    @keyframes flower-turn{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.question-flower{animation:none!important}}
   </style>
 </head>
 <body>
@@ -116,12 +134,15 @@ Dom will add his own words soon. ♡</div>
         <div class="gallery" id="gallery" aria-label="A bouquet of Polaroid-style photo memories"></div>
       </section>
       <section class="question">
-        <div class="eyebrow">One thing I've been meaning to ask</div>
-        <h2>May I have the chance to court you?</h2>
-        <p>There's no pressure to answer a certain way. Whatever your answer is, I'll respect it. You can take your time, too.</p>
+        <div class="question-flower" aria-hidden="true">✿</div>
+        <div class="question-kicker">A little wish, from my heart to yours</div>
+        <h2>May I be the one who gets to court you, Angeline?</h2>
+        <p class="question-copy">Somewhere between our conversations, the little laughs, and all the moments of getting to know you, I found myself hoping for something more. I don't want to rush your heart. I just want to ask if you'll let me show you, gently and sincerely, how much you mean to me.</p>
+        <div class="question-divider" aria-hidden="true">♡</div>
+        <p class="question-copy">No perfect answer is expected, and there's no pressure. Your feelings matter to me, whatever they may be. Take your time, pretty girl.</p>
         <div class="actions">
-          <button class="choice primary" id="yes">Yes, you may ♡</button>
-          <button class="choice" id="think">I need a little time</button>
+          <button class="choice primary" id="yes">Yes, Dom. You may ♡</button>
+          <button class="choice" id="think">Let me think about it</button>
         </div>
         <div class="response" id="response" aria-live="polite"></div>
       </section>
@@ -162,10 +183,10 @@ Dom will add his own words soon. ♡</div>
       }, 520);
     });
     document.getElementById("yes").addEventListener("click", () => {
-      document.getElementById("response").textContent = "Thank you for giving me this chance, Angeline. I'll do my best to make it meaningful. ♡";
+      document.getElementById("response").textContent = "You just made my heart the happiest, Angeline. Thank you for letting me take this step toward you. I'll cherish this chance and take it one day at a time. ♡";
     });
     document.getElementById("think").addEventListener("click", () => {
-      document.getElementById("response").textContent = "That's okay. Take all the time you need. I'll respect whatever you decide. ♡";
+      document.getElementById("response").textContent = "Of course, Angeline. A heart should never be hurried. Take all the time you need; I'll respect your feelings, always. ♡";
     });
   </script>
 </body>
