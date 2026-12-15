@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf4ff">
+  <meta name="description" content="A little something made for Angeline, with love from Dom.">
+  <title>To Angeline, With Love</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+    :root{color-scheme:light;--ink:#28466a;--muted:#7189a5;--blue:#78a9dc;--pale:#eaf4ff;--paper:#fffdf9;--line:#d8e8f8}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:radial-gradient(circle at 12% 12%,#fff 0,transparent 28%),linear-gradient(145deg,#edf6ff,#dcecff 58%,#f8fbff);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button{font:inherit}
+    .shell{width:min(100% - 32px,620px);margin:0 auto;padding:34px 0 54px;min-height:100svh;display:grid;place-items:center}
+    .scene{width:100%;text-align:center;animation:rise .8s ease both}
+    .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+    h1,h2{font-family:"Playfair Display",serif;font-weight:500}
+    h1{font-size:clamp(2.5rem,11vw,4.8rem);line-height:1.05;margin:14px 0 10px}
+    .sub{color:var(--muted);line-height:1.8;margin:0 auto 28px;max-width:340px}
+    .envelope-button{border:0;background:transparent;padding:0;cursor:pointer;width:min(82vw,340px);margin:8px auto 18px;display:block;transition:transform .3s}
+    .envelope-button:active{transform:scale(.97)}
+    .envelope{position:relative;display:block;aspect-ratio:1.42;background:#9fc5ed;border-radius:12px;box-shadow:0 22px 55px #527ca333;overflow:hidden}
+    .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#c6e0fb,#8eb8e5);clip-path:polygon(0 0,50% 57%,100% 0)}
+    .envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#a8cbed 50%,transparent 50%),linear-gradient(-35deg,#b8d7f5 50%,transparent 50%);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+    .seal{position:absolute;z-index:2;left:50%;top:56%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f9fcff;display:grid;place-items:center;color:#6d9dce;font-size:1.4rem;box-shadow:0 4px 12px #527ca333}
+    .tap{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+    .hidden{display:none!important}
+    .letter{background:var(--paper);border:1px solid #f0e9df;border-radius:8px;padding:clamp(24px,7vw,48px);text-align:left;box-shadow:0 24px 70px #527ca322;position:relative}
+    .letter:before{content:"";position:absolute;inset:9px;border:1px solid #e8eef5;pointer-events:none}
+    .letter h2{font-size:2rem;margin:0 0 20px;color:#416b98}
+    .letter-body{min-height:150px;white-space:pre-wrap;line-height:1.95;color:#536b83;font-size:1rem}
+    .signature{font-family:"Playfair Display",serif;font-style:italic;font-size:1.3rem;color:#416b98;margin-top:26px}
+    .section{margin-top:30px}
+    .section h2{font-size:1.9rem;margin:0 0 8px}
+    .gallery-note{color:var(--muted);font-size:.9rem;line-height:1.7}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+    .photo{background:#fff;padding:9px 9px 24px;box-shadow:0 8px 24px #527ca31a;transform:rotate(var(--tilt));}
+    .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e8f2fc}
+    .question{margin:34px 0 0;padding:28px 20px;border-radius:18px;background:#e5f1ff}
+    .question h2{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.2;margin:8px 0 12px}
+    .question p{color:var(--muted);line-height:1.7;font-size:.92rem}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+    .choice{border-radius:999px;padding:12px 18px;border:1px solid #9bbce0;background:#fff;color:#416b98;cursor:pointer;transition:.2s}
+    .choice.primary{background:#6f9fd1;color:white;border-color:#6f9fd1}
+    .choice:hover{transform:translateY(-2px);box-shadow:0 8px 18px #527ca322}
+    .response{margin-top:18px;color:#416b98;line-height:1.7;font-family:"Playfair Display",serif;font-size:1.2rem}
+    .footer{margin-top:28px;color:#91a5ba;font-size:.75rem}
+    .flower{position:fixed;pointer-events:none;opacity:.4;animation:drift 12s linear infinite;color:#7faedb}
+    .flower.one{left:7%;top:14%}.flower.two{right:8%;top:24%;animation-delay:-5s}.flower.three{left:12%;bottom:12%;animation-delay:-8s}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
+    @media(min-width:560px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <span class="flower one" aria-hidden="true">✿</span><span class="flower two" aria-hidden="true">✿</span><span class="flower three" aria-hidden="true">✿</span>
+  <main class="shell">
+    <section class="scene" id="opening">
+      <div class="eyebrow">A little something, made with care</div>
+      <h1>Dear Angeline</h1>
+      <p class="sub">I have something I'd like you to read. Take your time. ♡</p>
+      <button class="envelope-button" id="openLetter" aria-label="Open your letter">
+        <span class="envelope"><span class="seal">♡</span></span>
+      </button>
+      <div class="tap">TAP THE ENVELOPE TO OPEN</div>
+      <div class="footer">with love, Dom</div>
+    </section>
+    <section class="scene hidden" id="content">
+      <div class="eyebrow">A letter for you</div>
+      <div class="letter">
+        <h2>Dear Angeline,</h2>
+        <div class="letter-body">Your letter will go here.
+
+Dom will add his own words soon. ♡</div>
+        <div class="signature">— Dom</div>
+      </div>
+      <section class="section">
+        <h2>Little moments</h2>
+        <p class="gallery-note">A few photos, a few memories, and a little space for the moments worth keeping.</p>
+        <div class="gallery" id="gallery"></div>
+      </section>
+      <section class="question">
+        <div class="eyebrow">One thing I've been meaning to ask</div>
+        <h2>May I have the chance to court you?</h2>
+        <p>There's no pressure to answer a certain way. Whatever your answer is, I'll respect it. You can take your time, too.</p>
+        <div class="actions">
+          <button class="choice primary" id="yes">Yes, you may ♡</button>
+          <button class="choice" id="think">I need a little time</button>
+        </div>
+        <div class="response" id="response" aria-live="polite"></div>
+      </section>
+      <div class="footer">made with care by Domdom</div>
+    </section>
+  </main>
+  <script>
+    const opening = document.getElementById("opening");
+    const content = document.getElementById("content");
+    document.getElementById("openLetter").addEventListener("click", () => {
+      opening.classList.add("hidden");
+      content.classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    document.getElementById("yes").addEventListener("click", () => {
+      document.getElementById("response").textContent = "Thank you for giving me this chance, Angeline. I'll do my best to make it meaningful. ♡";
+    });
+    document.getElementById("think").addEventListener("click", () => {
+      document.getElementById("response").textContent = "That's okay. Take all the time you need. I'll respect whatever you decide. ♡";
+    });
+  </script>
+</body>
+</html>
