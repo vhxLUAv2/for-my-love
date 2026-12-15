@@ -20,10 +20,13 @@
     .sub{color:var(--muted);line-height:1.8;margin:0 auto 28px;max-width:340px}
     .envelope-button{border:0;background:transparent;padding:0;cursor:pointer;width:min(82vw,340px);margin:8px auto 18px;display:block;transition:transform .3s}
     .envelope-button:active{transform:scale(.97)}
-    .envelope{position:relative;display:block;aspect-ratio:1.42;background:#9fc5ed;border-radius:12px;box-shadow:0 22px 55px #527ca333;overflow:hidden}
+    .envelope{position:relative;display:block;aspect-ratio:1.42;background:#9fc5ed;border-radius:12px;box-shadow:0 22px 55px #527ca333;overflow:visible}
+    .letter-slip{position:absolute;z-index:1;left:12%;bottom:7%;width:76%;height:78%;padding:18px 10px;background:linear-gradient(145deg,#fffefa,#f7faff);border:1px solid #e4eaf1;border-radius:4px 4px 2px 2px;box-shadow:0 5px 16px #365d8428;color:#83a5c9;font-family:"Playfair Display",serif;font-style:italic;font-size:.78rem;opacity:0;transform:translateY(55%) rotate(-2deg);pointer-events:none}
+    .letter-slip:before{content:"♡";display:block;font-size:1.4rem;margin-bottom:7px;color:#8db4dd}
+    .envelope-button.is-opening .letter-slip{animation:letter-emerge 1.05s cubic-bezier(.2,.75,.25,1) forwards}
     .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#c6e0fb,#8eb8e5);clip-path:polygon(0 0,50% 57%,100% 0)}
-    .envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#a8cbed 50%,transparent 50%),linear-gradient(-35deg,#b8d7f5 50%,transparent 50%);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
-    .seal{position:absolute;z-index:2;left:50%;top:56%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f9fcff;display:grid;place-items:center;color:#6d9dce;font-size:1.4rem;box-shadow:0 4px 12px #527ca333}
+    .envelope:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(35deg,#a8cbed 50%,transparent 50%),linear-gradient(-35deg,#b8d7f5 50%,transparent 50%);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
+    .seal{position:absolute;z-index:4;left:50%;top:56%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f9fcff;display:grid;place-items:center;color:#6d9dce;font-size:1.4rem;box-shadow:0 4px 12px #527ca333}
     .tap{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
     .hidden{display:none!important}
     .letter{background:var(--paper);border:1px solid #f0e9df;border-radius:8px;padding:clamp(24px,7vw,48px);text-align:left;box-shadow:0 24px 70px #527ca322;position:relative}
@@ -41,11 +44,12 @@
     .photo:nth-child(3n+2){margin-top:14px}.photo:nth-child(4n){margin-top:5px}.photo:hover{transform:rotate(0deg) translateY(-5px) scale(1.04);box-shadow:0 14px 30px #527ca344}
     .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#edf6ff}
     .photo-caption{display:block;margin-top:7px;color:#8a9db1;font-family:"Playfair Display",serif;font-size:.68rem;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-    .envelope:before{transform-origin:top center;transition:transform .65s cubic-bezier(.2,.75,.25,1);backface-visibility:hidden;z-index:1}
+    .envelope:before{transform-origin:top center;transition:transform .65s cubic-bezier(.2,.75,.25,1);backface-visibility:hidden;z-index:3}
     .envelope-button.is-opening .envelope:before{transform:rotateX(180deg)}
     .opening-out{animation:opening-out .55s ease forwards}
     .content-in{animation:content-in .8s cubic-bezier(.2,.75,.25,1) both}
     @keyframes photo-arrive{from{opacity:0;transform:translateY(28px) rotate(calc(var(--tilt) - 8deg)) scale(.92)}to{opacity:1;transform:translateY(0) rotate(var(--tilt)) scale(1)}}
+    @keyframes letter-emerge{0%{opacity:0;transform:translateY(55%) rotate(-2deg)}18%{opacity:1}72%{transform:translateY(-72%) rotate(1deg)}100%{opacity:1;transform:translateY(-64%) rotate(0deg)}}
     @keyframes opening-out{to{opacity:0;transform:translateY(-12px) scale(.98)}}
     @keyframes content-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:380px){.gallery{gap:12px 6px;padding-left:2px;padding-right:2px}.photo{padding:6px 6px 19px}.gallery:before{left:12%;right:12%}}
@@ -114,7 +118,7 @@
       <h1>Dear Angeline</h1>
       <p class="sub">I have something I'd like you to read. Take your time. ♡</p>
       <button class="envelope-button" id="openLetter" aria-label="Open your letter">
-        <span class="envelope"><span class="seal">♡</span></span>
+        <span class="envelope"><span class="letter-slip" aria-hidden="true">A letter for you</span><span class="seal">♡</span></span>
       </button>
       <div class="tap">TAP THE ENVELOPE TO OPEN</div>
       <div class="footer">with love, Dom</div>
@@ -173,14 +177,14 @@ Dom will add his own words soon. ♡</div>
     document.getElementById("openLetter").addEventListener("click", () => {
       const envelopeButton = document.getElementById("openLetter");
       envelopeButton.classList.add("is-opening");
-      opening.classList.add("opening-out");
+      window.setTimeout(() => opening.classList.add("opening-out"), 900);
       window.setTimeout(() => {
         opening.classList.add("hidden");
         opening.classList.remove("opening-out");
         content.classList.remove("hidden");
         content.classList.add("content-in");
         window.scrollTo({top:0,behavior:"smooth"});
-      }, 520);
+      }, 1450);
     });
     document.getElementById("yes").addEventListener("click", () => {
       document.getElementById("response").textContent = "You just made my heart the happiest, Angeline. Thank you for letting me take this step toward you. I'll cherish this chance and take it one day at a time. ♡";
