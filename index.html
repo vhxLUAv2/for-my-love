@@ -168,10 +168,7 @@ Dom will add his own words soon. ♡</div>
       photo.alt = "A photo memory " + (index + 1);
       photo.loading = "lazy";
       photo.decoding = "async";
-      const caption = document.createElement("figcaption");
-      caption.className = "photo-caption";
-      caption.textContent = "a little memory ♡";
-      frame.append(photo, caption);
+      frame.append(photo);
       gallery.append(frame);
     });
     document.getElementById("openLetter").addEventListener("click", () => {
