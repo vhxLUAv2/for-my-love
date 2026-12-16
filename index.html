@@ -184,6 +184,7 @@
       <div class="footer">made with care by Domdom</div>
     </section>
   </main>
+  <audio id="yesSong" preload="none" src="Libu-Libong%20Buwan%20(Uuwian)%20-%20Kyle%20Raphael%20(Official%20Music%20Video)%20%5BMVrPhW8933U%5D.mp3"></audio>
   <script>
     const opening = document.getElementById("opening");
     const content = document.getElementById("content");
@@ -227,6 +228,9 @@
       galleryToggle.textContent = expanded ? "View all photos ↓" : "Show less ↑";
     });
     document.getElementById("yes").addEventListener("click", () => {
+      const song = document.getElementById("yesSong");
+      song.currentTime = 0;
+      song.play().catch(() => {});
       const yesButton = document.getElementById("yes");
       yesButton.classList.remove("celebrating");
       void yesButton.offsetWidth;
