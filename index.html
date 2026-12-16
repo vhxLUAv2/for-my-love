@@ -119,6 +119,8 @@
     .actions{position:relative;z-index:1;gap:12px;margin-top:22px}
     .choice{min-height:48px;padding:13px 20px;border-color:#b6cee8;background:#ffffffd9;font-size:.9rem}
     .choice.primary{background:linear-gradient(135deg,#7eaddb,#5f91c7);border-color:#6e9dce;box-shadow:0 9px 22px #6799cf45}
+    #yes{min-width:150px;min-height:64px;padding:18px 32px;font-size:1.12rem;font-weight:600;box-shadow:0 12px 28px #6799cf55}
+    #think{min-width:82px;min-height:42px;padding:10px 16px;font-size:.82rem;opacity:.9}
     .response{position:relative;z-index:1;max-width:390px;margin:22px auto 0;padding:13px 15px;border-radius:14px;background:#ffffffa8;color:#416b98;font-size:1.18rem;line-height:1.7}
     .response:empty{display:none}
     @keyframes flower-turn{to{transform:rotate(360deg)}}
@@ -282,6 +284,12 @@
       if (index === lastLyricIndex) return;
       lastLyricIndex = index;
       lyricLines.forEach((line, lineIndex) => line.classList.toggle("active", lineIndex === index));
+      const lyricsPanel = document.querySelector(".lyrics-panel");
+      const activeLine = lyricLines[index];
+      lyricsPanel.scrollTo({
+        top: activeLine.offsetTop - lyricsPanel.offsetTop - lyricsPanel.clientHeight / 2 + activeLine.offsetHeight / 2,
+        behavior: "smooth"
+      });
     });
     document.getElementById("yesSong").addEventListener("ended", () => {
       lyricLines.forEach(line => line.classList.remove("active"));
