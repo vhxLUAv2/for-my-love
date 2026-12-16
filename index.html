@@ -162,9 +162,9 @@
     .lyric-line{display:block;opacity:0;transform:translateY(8px);color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.7;transition:opacity .65s ease,transform .65s ease}
     .lyric-line.active{opacity:1;transform:translateY(0)}
     .lyric-line.lyric-break{margin-top:10px}
-    .floating-photo{position:fixed;z-index:18;width:clamp(43px,13vw,66px);padding:4px 4px 11px;background:#fffefa;border:1px solid #eee9df;box-shadow:0 5px 16px #24364b38;pointer-events:none;animation:photo-float var(--duration) ease-in-out var(--delay) infinite alternate}
+    .floating-photo{position:fixed;z-index:18;left:0;width:clamp(43px,13vw,66px);padding:4px 4px 11px;background:#fffefa;border:1px solid #eee9df;box-shadow:0 5px 16px #24364b38;pointer-events:none;animation:photo-cross var(--duration) linear var(--delay) infinite}
     .floating-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-    @keyframes photo-float{0%{transform:translateY(18px) rotate(var(--tilt))}100%{transform:translateY(-24px) rotate(calc(var(--tilt) * -1))}}
+    @keyframes photo-cross{0%{opacity:0;transform:translateX(var(--start)) rotate(var(--tilt))}8%,90%{opacity:1}100%{opacity:0;transform:translateX(var(--end)) rotate(calc(var(--tilt) * -1))}}
 
     @keyframes vinyl-spin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}.lyric-line{transition:none!important}.floating-photo{animation:none!important}}
@@ -265,11 +265,13 @@
       [...memories].sort(() => Math.random() - 0.5).slice(0, 8).forEach((filename, index) => {
         const frame = document.createElement("span");
         frame.className = "floating-photo";
-        frame.style.left = `${2 + Math.random() * 84}vw`;
+        const fromLeft = index % 2 === 0;
         frame.style.top = `${8 + Math.random() * 78}vh`;
+        frame.style.setProperty("--start", fromLeft ? "-130%" : "100vw");
+        frame.style.setProperty("--end", fromLeft ? "100vw" : "-130%");
         frame.style.setProperty("--tilt", `${-14 + Math.random() * 28}deg`);
-        frame.style.setProperty("--duration", `${5 + Math.random() * 5}s`);
-        frame.style.setProperty("--delay", `${-Math.random() * 8}s`);
+        frame.style.setProperty("--duration", `${10 + Math.random() * 7}s`);
+        frame.style.setProperty("--delay", `${-Math.random() * 12}s`);
         const photo = document.createElement("img");
         photo.src = "our%20pic/" + encodeURIComponent(filename);
         photo.alt = "";
