@@ -101,6 +101,16 @@
     .question:before{left:-9px;top:-12px;transform:rotate(-22deg)}
     .question:after{right:-8px;bottom:-17px;transform:rotate(18deg)}
     .question-flower{position:relative;width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#ffffffbd;border:1px solid #c8def4;box-shadow:0 8px 24px #527ca322;color:#719fcf;font-size:2.25rem;animation:flower-turn 18s linear infinite}
+    .question.reveal-animation > *{animation:question-enter .75s cubic-bezier(.2,.75,.25,1) both}
+    .question.reveal-animation > *:nth-child(1){animation:flower-turn 18s linear infinite,question-flower-enter .8s ease both}
+    .question.reveal-animation > *:nth-child(2){animation-delay:.12s}
+    .question.reveal-animation > *:nth-child(3){animation-delay:.24s}
+    .question.reveal-animation > *:nth-child(4){animation-delay:.36s}
+    .question.reveal-animation > *:nth-child(5){animation-delay:.48s}
+    .question.reveal-animation > *:nth-child(6){animation-delay:.6s}
+    @keyframes question-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes question-flower-enter{from{opacity:0}to{opacity:1}}
+
     .question-kicker{font-family:"Playfair Display",serif;font-style:italic;font-size:1.08rem;color:#7397bd;letter-spacing:.02em}
     .question h2{max-width:440px;margin:14px auto 14px;font-size:clamp(2.15rem,9vw,3.15rem);line-height:1.12;color:#345f8d;text-wrap:balance}
     .question-copy{max-width:390px;margin:0 auto!important;color:#6c86a2!important;font-size:.96rem!important;line-height:1.9!important}
@@ -161,8 +171,8 @@
         <p class="question-copy">Somewhere between our conversations, the little laughs, and all the moments of getting to know you, I found myself hoping for something more. I don't want to rush your heart. I just want to ask if you'll let me show you, gently and sincerely, how much you mean to me.</p>
         <div class="question-divider" aria-hidden="true">♡</div>
         <div class="actions">
-          <button class="choice primary" id="yes">Yes, Dom. You may ♡</button>
-          <button class="choice" id="think">Let me think about it</button>
+          <button class="choice primary" id="yes">Yes</button>
+          <button class="choice" id="think">No</button>
         </div>
         <div class="response" id="response" aria-live="polite"></div>
       </section>
@@ -212,7 +222,9 @@
       document.getElementById("surprisePrompt").classList.add("hidden");
       const question = document.getElementById("question");
       question.classList.remove("hidden");
-      question.classList.add("content-in");
+      question.classList.remove("reveal-animation");
+      void question.offsetWidth;
+      question.classList.add("reveal-animation");
       question.scrollIntoView({behavior:"smooth",block:"center"});
     });
     document.getElementById("openLetter").addEventListener("click", () => {
