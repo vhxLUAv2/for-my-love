@@ -159,9 +159,11 @@
     .lyrics-panel{max-height:310px;overflow-y:auto;padding:22px 16px;border:1px solid #e8e1d7;border-radius:12px;background:#fffefa;box-shadow:inset 0 1px 4px #52677c0b;scrollbar-color:#b7cde4 transparent;scrollbar-width:thin}
     .lyrics-panel h3{margin:0 0 12px;color:#7898bb;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
     .lyric-lines{display:flex;min-height:3.2em;flex-direction:column;justify-content:center;gap:8px;text-align:center}
-    .lyric-line{display:block;opacity:0;transform:translateY(8px);color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.7;transition:opacity .65s ease,transform .65s ease}
+    .lyric-line{display:block;opacity:.28;transform:translateY(5px);color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.9;transition:opacity .55s ease,transform .55s ease}
     .lyric-line.active{opacity:1;transform:translateY(0)}
     .lyric-line.lyric-break{margin-top:10px}
+    .lyric-word{display:inline-block;transition:transform .22s ease,color .22s ease,font-weight .22s ease}
+    .lyric-word.active{position:relative;z-index:1;transform:scale(1.3);color:#477fb7;font-weight:600}
     .floating-photo{position:fixed;z-index:18;left:0;width:clamp(43px,13vw,66px);padding:4px 4px 11px;background:#fffefa;border:1px solid #eee9df;box-shadow:0 5px 16px #24364b38;pointer-events:none;animation:photo-cross var(--duration) linear var(--delay) infinite}
     .floating-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
     @keyframes photo-cross{0%{opacity:0;transform:translateX(var(--start)) rotate(var(--tilt))}8%,90%{opacity:1}100%{opacity:0;transform:translateX(var(--end)) rotate(calc(var(--tilt) * -1))}}
@@ -216,22 +218,7 @@
         </div>
         <div class="lyrics-panel" aria-label="Song lyrics">
           <h3>Lyrics</h3>
-          <div class="lyric-lines">
-            <span class="lyric-line">Kahit saan, kahit kailan</span>
-            <span class="lyric-line">Kahit anong bagyo pa man ang dumaan</span>
-            <span class="lyric-line">Ikaw pa ri'y pupuntahan, mm</span>
-            <span class="lyric-line">At kung ano man ang nararamdaman</span>
-            <span class="lyric-line">Asahan mong ako'y andito lang</span>
-            <span class="lyric-line">'Di ako lalayo kailan pa man</span>
-            <span class="lyric-line">Kailan pa man</span>
-            <span class="lyric-line lyric-break">At kahit madalas na tayong 'di magkasunduan</span>
-            <span class="lyric-line">Ikaw pa rin ang uuwian</span>
-            <span class="lyric-line">Mahal, ikaw ang uuwian</span>
-            <span class="lyric-line lyric-break">Baguhin man ng libu-libong buwan</span>
-            <span class="lyric-line">Ang kulay ng kalangitan</span>
-            <span class="lyric-line">Pangako ko, hindi kita iiwan</span>
-            <span class="lyric-line">Pangako 'yan</span>
-          </div>
+          <div class="lyric-lines"></div>
         </div>
       </section>
       <div class="footer">made with care by Domdom</div>
@@ -256,9 +243,35 @@
       frame.append(photo);
       letterSlip.append(frame);
     });
-    const lyricLines = [...document.querySelectorAll(".lyric-line")];
+    const lyricTimings = [["Kahit",0.39,1.244,0],["saan,",1.244,2.64,0],["kahit",4.29,5.184,0],["kailan",5.184,7.55,0],["Kahit",8.27,9.204,1],["anong",9.204,9.908,1],["bagyo",9.908,10.81,1],["pa",10.81,11.172,1],["man",11.172,12.036,1],["ang",12.036,12.636,1],["dumaan",12.636,14.01,1],["Ikaw",14.01,14.884,2],["pa",14.884,15.176,2],["ri'y",15.176,15.856,2],["pupuntahan,",15.856,18.14,2],["mm",20.63,22.53,2],["At",24.11,24.432,3],["kung",24.432,24.876,3],["ano",24.876,25.412,3],["man",25.412,26.6,3],["ang",27.87,28.18,3],["nararamdaman",28.18,31.54,3],["Asahan",32.05,33.14,4],["mong",33.14,33.976,4],["ako'y",33.976,34.968,4],["andito",34.968,36.18,4],["lang",36.18,36.6,4],["'Di",36.6,36.956,5],["ako",36.956,37.84,5],["lalayo",38.07,39.62,5],["kailan",39.62,40.88,5],["pa",40.88,41.156,5],["man",41.156,42.63,5],["Kailan",44.25,45.616,6],["pa",45.616,45.956,6],["man",45.956,47.8,6],["At",48.07,48.416,7],["kahit",48.416,49.432,7],["madalas",49.432,50.908,7],["na",50.908,51.356,7],["tayong",51.356,52.432,7],["'di",52.432,53.6,7],["magkasunduan",53.81,56.99,7],["Ikaw",57.1,57.894,8],["pa",57.894,58.194,8],["rin",58.194,58.99,8],["ang",58.99,59.494,8],["uuwian",59.494,61.76,8],["Mahal,",66.088,66.838,9],["ikaw",66.838,67.194,9],["ang",67.194,67.526,9],["uuwian",67.526,69.508,9],["Baguhin",72.03,73.176,10],["man",73.176,75.1,10],["ng",75.57,75.932,10],["libu-libong",75.932,77.168,10],["buwan",77.168,79.74,10],["Ang",80.05,80.392,11],["kulay",80.392,81.16,11],["ng",81.16,81.896,11],["kalangitan",81.896,83.9,11],["Pangako",83.9,85.12,12],["ko,",85.12,85.82,12],["hindi",85.85,86.85,12],["kita",86.85,87.88,12],["iiwan",88.19,91.46,12],["Pangako",92.01,93.056,13],["'yan",93.056,95.18,13],["At",96.05,96.392,14],["kahit",96.392,97.408,14],["madalas",97.408,98.904,14],["na",98.904,99.34,14],["tayong",99.34,100.648,14],["'di",100.648,101.62,14],["magkasunduan",101.81,105.065,14],["Ikaw",105.065,105.876,15],["pa",105.876,106.192,15],["rin",106.192,107.028,15],["ang",107.028,107.484,15],["uuwian",107.484,110.71,15],["Mahal,",112.99,113.992,16],["ikaw",113.992,114.94,16],["ang",114.94,115.536,16],["uuwian",115.536,119.8,16],["At",119.85,120.348,17],["kung",120.348,120.992,17],["umabot",120.992,122.168,17],["man",122.168,122.88,17],["sa",122.88,123.38,17],["dulo",123.38,124.6,17],["at",124.85,125.148,17],["tatanda",125.148,126.86,17],["na",126.86,127.356,17],["tayo",127.356,128.85,17],["Ikaw",129.09,129.904,18],["pa",129.904,130.18,18],["rin",130.18,130.992,18],["ang",130.992,131.496,18],["uuwian",131.496,135.74,18],["At",135.83,136.38,19],["kahit",136.38,137.348,19],["na",137.348,137.872,19],["maghirap",137.872,139.388,19],["tayo,",139.388,140.1,19],["'di",140.1,141.6,19],["na",141.85,142.344,19],["magbabago",142.344,145.85,19],["Ikaw",146.97,147.936,20],["pa",147.936,148.252,20],["rin",148.252,148.992,20],["ang",148.992,149.492,20],["uuwian",149.492,152.24,20],["Ikaw",155.09,156.012,21],["pa",156.012,156.3,21],["rin",156.3,157.67,21],["Oh,",158.43,159.056,22],["ikaw",159.056,159.952,22],["pa",159.952,160.256,22],["rin",160.256,162.19,22],["Ikaw",163.03,163.94,23],["lang",163.94,165.028,23],["ang",165.028,165.592,23],["uuwian",165.592,168.65,23]];
+    const lyricSections = {7:"Chorus",10:"Verse 2",14:"Chorus",17:"Bridge",21:"Outro"};
+    const lyricContainer = document.querySelector(".lyric-lines");
+    const lyricLineElements = [];
+    const lyricWordElements = [];
+    for (let lineIndex = 0; lineIndex < 24; lineIndex++) {
+      if (lyricSections[lineIndex]) {
+        const heading = document.createElement("span");
+        heading.className = "lyric-section";
+        heading.textContent = "[" + lyricSections[lineIndex] + "]";
+        lyricContainer.append(heading);
+      }
+      const line = document.createElement("span");
+      line.className = "lyric-line" + ([7,10,14,17,21].includes(lineIndex) ? " lyric-break" : "");
+      lyricTimings.forEach((item, wordIndex) => {
+        if (item[3] !== lineIndex) return;
+        const word = document.createElement("span");
+        word.className = "lyric-word";
+        word.textContent = item[0];
+        line.append(word, document.createTextNode(" "));
+        lyricWordElements.push({element:word,start:item[1],end:item[2],lineIndex});
+      });
+      lyricContainer.append(line);
+      lyricLineElements.push(line);
+    }
+    const lyricLines = lyricLineElements;
     const floatingPhotos = document.getElementById("floatingPhotos");
     let lastLyricIndex = -1;
+    let lastWordIndex = -1;
     const clearFloatingPhotos = () => floatingPhotos.replaceChildren();
     document.getElementById("yesSong").addEventListener("play", () => {
       clearFloatingPhotos();
@@ -285,24 +298,37 @@
     const lyricEnds = [7.55, 14.01, 22.53, 31.54, 36.6, 42.63, 47.8, 56.99, 61.76, 69.508, 79.74, 83.9, 91.46, 95.18];
     document.getElementById("yesSong").addEventListener("timeupdate", event => {
       const currentTime = event.currentTarget.currentTime;
-      let index = -1;
-      for (let lineIndex = 0; lineIndex < lyricStarts.length; lineIndex++) {
-        if (currentTime >= lyricStarts[lineIndex] && currentTime <= lyricEnds[lineIndex]) index = lineIndex;
+      let wordIndex = -1;
+      for (let index = 0; index < lyricWordElements.length; index++) {
+        const word = lyricWordElements[index];
+        if (currentTime >= word.start && currentTime < word.end) {
+          wordIndex = index;
+          break;
+        }
       }
-      if (index === lastLyricIndex) return;
-      lastLyricIndex = index;
-      lyricLines.forEach((line, lineIndex) => line.classList.toggle("active", lineIndex === index));
-      if (index < 0) return;
-      const lyricsPanel = document.querySelector(".lyrics-panel");
-      const activeLine = lyricLines[index];
-      lyricsPanel.scrollTo({
-        top: activeLine.offsetTop - lyricsPanel.offsetTop - lyricsPanel.clientHeight / 2 + activeLine.offsetHeight / 2,
-        behavior: "smooth"
-      });
+      if (wordIndex !== lastWordIndex) {
+        lastWordIndex = wordIndex;
+        lyricWordElements.forEach((word, index) => word.element.classList.toggle("active", index === wordIndex));
+      }
+      const lineIndex = wordIndex < 0 ? -1 : lyricWordElements[wordIndex].lineIndex;
+      if (lineIndex !== lastLyricIndex) {
+        lastLyricIndex = lineIndex;
+        lyricLines.forEach((line, index) => line.classList.toggle("active", index === lineIndex));
+        if (lineIndex >= 0) {
+          const lyricsPanel = document.querySelector(".lyrics-panel");
+          const activeLine = lyricLines[lineIndex];
+          lyricsPanel.scrollTo({
+            top: activeLine.offsetTop - lyricsPanel.offsetTop - lyricsPanel.clientHeight / 2 + activeLine.offsetHeight / 2,
+            behavior: "smooth"
+          });
+        }
+      }
     });
     document.getElementById("yesSong").addEventListener("ended", () => {
       lyricLines.forEach(line => line.classList.remove("active"));
+      lyricWordElements.forEach(word => word.element.classList.remove("active"));
       lastLyricIndex = -1;
+      lastWordIndex = -1;
       clearFloatingPhotos();
     });
     memories.forEach((filename, index) => {
