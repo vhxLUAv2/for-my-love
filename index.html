@@ -124,6 +124,12 @@
     @keyframes flower-turn{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.question-flower{animation:none!important}}
 
+    .yes-confetti{position:fixed;z-index:20;top:-14px;left:var(--x);width:var(--size);height:var(--size);border-radius:var(--shape);background:var(--color);pointer-events:none;animation:confetti-fall var(--duration) cubic-bezier(.2,.65,.35,1) var(--delay) forwards}
+    #yes.celebrating{animation:yes-celebrate .7s ease both}
+    @keyframes confetti-fall{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0deg)}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift),105vh,0) rotate(var(--spin))}}
+    @keyframes yes-celebrate{0%{transform:scale(1)}35%{transform:scale(1.16)}65%{transform:scale(.96)}100%{transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){.yes-confetti,#yes.celebrating{animation:none!important;display:none!important}}
+
     .gallery-hidden{display:none!important}
     .gallery{width:100%;max-width:560px;margin:28px auto 8px;padding:34px 13px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:18px 12px;align-items:start;background:linear-gradient(135deg,#fffdf8,#f8f4eb);border:1px solid #e9e1d3;border-radius:5px;box-shadow:0 16px 38px #527ca31c;position:relative;isolation:isolate}
     .gallery:before{content:"";position:absolute;z-index:2;top:12px;left:50%;width:76px;height:19px;transform:translateX(-50%) rotate(-3deg);background:#c6def4b8;box-shadow:0 2px 5px #527ca31c}
@@ -216,6 +222,27 @@
       gallery.querySelectorAll(".gallery-hidden").forEach(frame => frame.classList.toggle("hidden", expanded));
       galleryToggle.setAttribute("aria-expanded", String(!expanded));
       galleryToggle.textContent = expanded ? "View all photos ↓" : "Show less ↑";
+    });
+    document.getElementById("yes").addEventListener("click", () => {
+      const yesButton = document.getElementById("yes");
+      yesButton.classList.remove("celebrating");
+      void yesButton.offsetWidth;
+      yesButton.classList.add("celebrating");
+      const colors = ["#78a9dc", "#a8c7e8", "#d9b5d8", "#f2c6b8", "#f5df9b", "#ffffff"];
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("span");
+        piece.className = "yes-confetti";
+        piece.style.setProperty("--x", `${Math.random() * 100}vw`);
+        piece.style.setProperty("--size", `${5 + Math.random() * 7}px`);
+        piece.style.setProperty("--shape", Math.random() > 0.5 ? "50%" : "2px");
+        piece.style.setProperty("--color", colors[i % colors.length]);
+        piece.style.setProperty("--duration", `${2.4 + Math.random() * 2}s`);
+        piece.style.setProperty("--delay", `${Math.random() * 0.7}s`);
+        piece.style.setProperty("--drift", `${-100 + Math.random() * 200}px`);
+        piece.style.setProperty("--spin", `${Math.random() * 900 - 450}deg`);
+        document.body.append(piece);
+        piece.addEventListener("animationend", () => piece.remove(), {once:true});
+      }
     });
     document.getElementById("revealQuestion").addEventListener("click", () => {
       document.getElementById("surprisePrompt").classList.add("hidden");
