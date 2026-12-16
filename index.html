@@ -158,8 +158,13 @@
     .lyrics-panel h3{margin:0 0 12px;color:#7898bb;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
     .lyrics-panel p{margin:0 0 20px;color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.95}
     .lyrics-panel p:last-child{margin-bottom:0}
+    .lyrics-panel p{opacity:0;animation:lyric-fade 30s ease-in-out infinite}
+    .lyrics-panel p:nth-of-type(1){animation-delay:0s}
+    .lyrics-panel p:nth-of-type(2){animation-delay:10s}
+    .lyrics-panel p:nth-of-type(3){animation-delay:20s}
+    @keyframes lyric-fade{0%,100%{opacity:0}3.33%,23.33%{opacity:1}26.67%{opacity:0}}
     @keyframes vinyl-spin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}.lyrics-panel p{opacity:1;animation:none!important}}
   </style>
 </head>
 <body>
@@ -199,7 +204,7 @@
         </div>
       </section>
       <section class="yes-moment hidden" id="yesMoment" aria-live="polite">
-        <h2>For you, Angeline ♡</h2>
+        <h2>For you, Loveyy ♡</h2>
         <p class="music-caption">Libu-Libong Buwan (Uuwian) · Kyle Raphael</p>
         <div class="record-stage" aria-hidden="true">
           <div class="vinyl"><div class="vinyl-label">♡<br>for you</div></div>
