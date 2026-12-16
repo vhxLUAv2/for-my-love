@@ -174,7 +174,6 @@
           <button class="choice primary" id="yes">Yes</button>
           <button class="choice" id="think">No</button>
         </div>
-        <div class="response" id="response" aria-live="polite"></div>
       </section>
       <div class="footer">made with care by Domdom</div>
     </section>
@@ -238,12 +237,6 @@
         content.classList.add("content-in");
         window.scrollTo({top:0,behavior:"smooth"});
       }, 1450);
-    });
-    document.getElementById("yes").addEventListener("click", () => {
-      document.getElementById("response").textContent = "You just made my heart the happiest, Angeline. Thank you for letting me take this step toward you. I'll cherish this chance and take it one day at a time. ♡";
-    });
-    document.getElementById("think").addEventListener("click", () => {
-      document.getElementById("response").textContent = "Thank you for being honest with me, Angeline. I respect your answer, and I won't pressure you. ♡";
     });
   </script>
 </body>
