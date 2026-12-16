@@ -156,19 +156,21 @@
     .record-arm:after{content:"";position:absolute;bottom:-5px;left:-4px;width:16px;height:22px;border-radius:4px;background:#9fb9d2;transform:rotate(24deg)}
     .lyrics-panel{max-height:310px;overflow-y:auto;padding:22px 16px;border:1px solid #e8e1d7;border-radius:12px;background:#fffefa;box-shadow:inset 0 1px 4px #52677c0b;scrollbar-color:#b7cde4 transparent;scrollbar-width:thin}
     .lyrics-panel h3{margin:0 0 12px;color:#7898bb;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
-    .lyrics-panel p{margin:0 0 20px;color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.95}
-    .lyrics-panel p:last-child{margin-bottom:0}
-    .lyrics-panel p{opacity:0;animation:lyric-fade 30s ease-in-out infinite}
-    .lyrics-panel p:nth-of-type(1){animation-delay:0s}
-    .lyrics-panel p:nth-of-type(2){animation-delay:10s}
-    .lyrics-panel p:nth-of-type(3){animation-delay:20s}
-    @keyframes lyric-fade{0%,100%{opacity:0}3.33%,23.33%{opacity:1}26.67%{opacity:0}}
+    .lyric-lines{display:flex;min-height:3.2em;flex-direction:column;justify-content:center;gap:8px;text-align:center}
+    .lyric-line{display:block;opacity:0;transform:translateY(8px);color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.7;transition:opacity .65s ease,transform .65s ease}
+    .lyric-line.active{opacity:1;transform:translateY(0)}
+    .lyric-line.lyric-break{margin-top:10px}
+    .floating-photo{position:fixed;z-index:18;width:clamp(43px,13vw,66px);padding:4px 4px 11px;background:#fffefa;border:1px solid #eee9df;box-shadow:0 5px 16px #24364b38;pointer-events:none;animation:photo-float var(--duration) ease-in-out var(--delay) infinite alternate}
+    .floating-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+    @keyframes photo-float{0%{transform:translateY(18px) rotate(var(--tilt))}100%{transform:translateY(-24px) rotate(calc(var(--tilt) * -1))}}
+
     @keyframes vinyl-spin{to{transform:rotate(360deg)}}
-    @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}.lyrics-panel p{opacity:1;animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}.lyric-line{transition:none!important}.floating-photo{animation:none!important}}
   </style>
 </head>
 <body>
   <span class="flower one" aria-hidden="true">✿</span><span class="flower two" aria-hidden="true">✿</span><span class="flower three" aria-hidden="true">✿</span>
+  <div id="floatingPhotos" aria-hidden="true"></div>
   <main class="shell">
     <section class="scene" id="opening">
       <div class="eyebrow">A little something, made with care</div>
@@ -212,22 +214,22 @@
         </div>
         <div class="lyrics-panel" aria-label="Song lyrics">
           <h3>Lyrics</h3>
-          <p>Kahit saan, kahit kailan<br>
-          Kahit anong bagyo pa man ang dumaan<br>
-          Ikaw pa ri'y pupuntahan, mm<br>
-          At kung ano man ang nararamdaman<br>
-          Asahan mong ako'y andito lang<br>
-          'Di ako lalayo kailan pa man<br>
-          Kailan pa man</p>
-          <p><strong>[Chorus]</strong><br>
-          At kahit madalas na tayong 'di magkasunduan<br>
-          Ikaw pa rin ang uuwian<br>
-          Mahal, ikaw ang uuwian</p>
-          <p><strong>[Verse 2]</strong><br>
-          Baguhin man ng libu-libong buwan<br>
-          Ang kulay ng kalangitan<br>
-          Pangako ko, hindi kita iiwan<br>
-          Pangako 'yan</p>
+          <div class="lyric-lines">
+            <span class="lyric-line">Kahit saan, kahit kailan</span>
+            <span class="lyric-line">Kahit anong bagyo pa man ang dumaan</span>
+            <span class="lyric-line">Ikaw pa ri'y pupuntahan, mm</span>
+            <span class="lyric-line">At kung ano man ang nararamdaman</span>
+            <span class="lyric-line">Asahan mong ako'y andito lang</span>
+            <span class="lyric-line">'Di ako lalayo kailan pa man</span>
+            <span class="lyric-line">Kailan pa man</span>
+            <span class="lyric-line lyric-break">At kahit madalas na tayong 'di magkasunduan</span>
+            <span class="lyric-line">Ikaw pa rin ang uuwian</span>
+            <span class="lyric-line">Mahal, ikaw ang uuwian</span>
+            <span class="lyric-line lyric-break">Baguhin man ng libu-libong buwan</span>
+            <span class="lyric-line">Ang kulay ng kalangitan</span>
+            <span class="lyric-line">Pangako ko, hindi kita iiwan</span>
+            <span class="lyric-line">Pangako 'yan</span>
+          </div>
         </div>
       </section>
       <div class="footer">made with care by Domdom</div>
@@ -251,6 +253,40 @@
       photo.decoding = "async";
       frame.append(photo);
       letterSlip.append(frame);
+    });
+    const lyricLines = [...document.querySelectorAll(".lyric-line")];
+    const floatingPhotos = document.getElementById("floatingPhotos");
+    let lastLyricIndex = -1;
+    const clearFloatingPhotos = () => floatingPhotos.replaceChildren();
+    document.getElementById("yesSong").addEventListener("play", () => {
+      clearFloatingPhotos();
+      [...memories].sort(() => Math.random() - 0.5).slice(0, 8).forEach((filename, index) => {
+        const frame = document.createElement("span");
+        frame.className = "floating-photo";
+        frame.style.left = `${2 + Math.random() * 84}vw`;
+        frame.style.top = `${8 + Math.random() * 78}vh`;
+        frame.style.setProperty("--tilt", `${-14 + Math.random() * 28}deg`);
+        frame.style.setProperty("--duration", `${5 + Math.random() * 5}s`);
+        frame.style.setProperty("--delay", `${-Math.random() * 8}s`);
+        const photo = document.createElement("img");
+        photo.src = "our%20pic/" + encodeURIComponent(filename);
+        photo.alt = "";
+        photo.loading = "eager";
+        photo.decoding = "async";
+        frame.append(photo);
+        floatingPhotos.append(frame);
+      });
+    });
+    document.getElementById("yesSong").addEventListener("timeupdate", event => {
+      const index = Math.min(Math.floor(event.currentTarget.currentTime / 3.2), lyricLines.length - 1);
+      if (index === lastLyricIndex) return;
+      lastLyricIndex = index;
+      lyricLines.forEach((line, lineIndex) => line.classList.toggle("active", lineIndex === index));
+    });
+    document.getElementById("yesSong").addEventListener("ended", () => {
+      lyricLines.forEach(line => line.classList.remove("active"));
+      lastLyricIndex = -1;
+      clearFloatingPhotos();
     });
     memories.forEach((filename, index) => {
       const frame = document.createElement("figure");
