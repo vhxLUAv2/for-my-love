@@ -143,6 +143,23 @@
     .photo:hover{z-index:3;transform:rotate(0deg) translateY(-4px) scale(1.025)}
     @media(min-width:560px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;padding:38px 20px 30px}.photo{max-width:none;padding:9px 9px 27px}.photo:nth-child(5n+1){grid-column:span 2;width:86%}}
     @media(max-width:380px){.gallery{gap:15px 9px;padding:32px 10px 24px}.photo{padding:6px 6px 20px}}
+
+    .yes-moment{margin:38px auto 0;padding:26px 18px 30px;max-width:520px;border:1px solid #d5e5f5;border-radius:24px;background:linear-gradient(155deg,#f9fcff,#e6f1fc);box-shadow:0 18px 45px #527ca322;animation:content-in .8s ease both}
+    .yes-moment h2{margin:0 0 8px;font-size:clamp(1.8rem,7vw,2.3rem);color:#416b98}
+    .music-caption{margin:0 0 24px;color:#7893ae;font-size:.82rem;letter-spacing:.04em}
+    .record-stage{position:relative;width:220px;height:190px;margin:0 auto 25px;display:grid;place-items:center}
+    .vinyl{position:relative;width:176px;height:176px;border-radius:50%;background:repeating-radial-gradient(circle,#171c24 0 2px,#292f39 3px 4px,#111720 5px 6px);box-shadow:0 12px 25px #24364b42;animation:vinyl-spin 4s linear infinite}
+    .vinyl:before{content:"";position:absolute;inset:19px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 1px #ffffff0b,0 0 0 8px #ffffff08}
+    .vinyl-label{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dcecff,#8fb7df);color:#426c97;font-family:"Playfair Display",serif;font-size:.72rem;text-align:center;line-height:1.15}
+    .vinyl-label:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#fff}
+    .record-arm{position:absolute;z-index:2;right:4px;top:7px;width:8px;height:105px;border-radius:8px;background:linear-gradient(90deg,#8296a9,#e9f0f6,#8498aa);transform:rotate(-24deg);transform-origin:top center;box-shadow:1px 2px 4px #24364b35}
+    .record-arm:after{content:"";position:absolute;bottom:-5px;left:-4px;width:16px;height:22px;border-radius:4px;background:#9fb9d2;transform:rotate(24deg)}
+    .lyrics-panel{max-height:310px;overflow-y:auto;padding:22px 16px;border:1px solid #e8e1d7;border-radius:12px;background:#fffefa;box-shadow:inset 0 1px 4px #52677c0b;scrollbar-color:#b7cde4 transparent;scrollbar-width:thin}
+    .lyrics-panel h3{margin:0 0 12px;color:#7898bb;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+    .lyrics-panel p{margin:0 0 20px;color:#536b83;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.95}
+    .lyrics-panel p:last-child{margin-bottom:0}
+    @keyframes vinyl-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}}
   </style>
 </head>
 <body>
@@ -179,6 +196,33 @@
         <div class="actions">
           <button class="choice primary" id="yes">Yes</button>
           <button class="choice" id="think">No</button>
+        </div>
+      </section>
+      <section class="yes-moment hidden" id="yesMoment" aria-live="polite">
+        <h2>For you, Angeline ♡</h2>
+        <p class="music-caption">Libu-Libong Buwan (Uuwian) · Kyle Raphael</p>
+        <div class="record-stage" aria-hidden="true">
+          <div class="vinyl"><div class="vinyl-label">♡<br>for you</div></div>
+          <div class="record-arm"></div>
+        </div>
+        <div class="lyrics-panel" aria-label="Song lyrics">
+          <h3>Lyrics</h3>
+          <p>Kahit saan, kahit kailan<br>
+          Kahit anong bagyo pa man ang dumaan<br>
+          Ikaw pa ri'y pupuntahan, mm<br>
+          At kung ano man ang nararamdaman<br>
+          Asahan mong ako'y andito lang<br>
+          'Di ako lalayo kailan pa man<br>
+          Kailan pa man</p>
+          <p><strong>[Chorus]</strong><br>
+          At kahit madalas na tayong 'di magkasunduan<br>
+          Ikaw pa rin ang uuwian<br>
+          Mahal, ikaw ang uuwian</p>
+          <p><strong>[Verse 2]</strong><br>
+          Baguhin man ng libu-libong buwan<br>
+          Ang kulay ng kalangitan<br>
+          Pangako ko, hindi kita iiwan<br>
+          Pangako 'yan</p>
         </div>
       </section>
       <div class="footer">made with care by Domdom</div>
@@ -231,6 +275,9 @@
       const song = document.getElementById("yesSong");
       song.currentTime = 0;
       song.play().catch(() => {});
+      const yesMoment = document.getElementById("yesMoment");
+      yesMoment.classList.remove("hidden");
+      window.setTimeout(() => yesMoment.scrollIntoView({behavior:"smooth",block:"start"}), 350);
       const yesButton = document.getElementById("yes");
       yesButton.classList.remove("celebrating");
       void yesButton.offsetWidth;
