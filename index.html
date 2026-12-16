@@ -23,6 +23,12 @@
     .envelope{position:relative;display:block;aspect-ratio:1.42;background:#9fc5ed;border-radius:12px;box-shadow:0 22px 55px #527ca333;overflow:visible}
     .letter-slip{position:absolute;z-index:1;left:12%;bottom:7%;width:76%;height:78%;padding:18px 10px;background:linear-gradient(145deg,#fffefa,#f7faff);border:1px solid #e4eaf1;border-radius:4px 4px 2px 2px;box-shadow:0 5px 16px #365d8428;color:#83a5c9;font-family:"Playfair Display",serif;font-style:italic;font-size:.78rem;opacity:0;transform:translateY(55%) rotate(-2deg);pointer-events:none}
     .envelope-button.is-opening .letter-slip{animation:letter-emerge 1.05s cubic-bezier(.2,.75,.25,1) forwards}
+    .letter-slip-photo{position:absolute;top:25%;width:28%;padding:4px 4px 11px;background:#fffefa;border:1px solid #eee9df;box-shadow:0 3px 8px #365d8428}
+    .letter-slip-photo:nth-child(1){left:6%;transform:rotate(-9deg)}
+    .letter-slip-photo:nth-child(2){left:36%;top:19%;transform:rotate(3deg)}
+    .letter-slip-photo:nth-child(3){left:66%;transform:rotate(8deg)}
+    .letter-slip-photo:before{content:"";position:absolute;z-index:1;top:-5px;left:50%;width:24px;height:8px;transform:translateX(-50%) rotate(-5deg);background:#b9d5efc9}
+    .letter-slip-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
     .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#c6e0fb,#8eb8e5);clip-path:polygon(0 0,50% 57%,100% 0)}
     .envelope:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(35deg,#a8cbed 50%,transparent 50%),linear-gradient(-35deg,#b8d7f5 50%,transparent 50%);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
     .seal{position:absolute;z-index:4;left:50%;top:56%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f9fcff;display:grid;place-items:center;color:#6d9dce;font-size:1.4rem;box-shadow:0 4px 12px #527ca333}
@@ -162,6 +168,19 @@
     const content = document.getElementById("content");
     const gallery = document.getElementById("gallery");
     const memories = ["0d2380c6-5606-444a-bc84-75abdd8e29cephoto.png.jpeg","6d9539f0-34d0-4c60-91b7-59d31a0e8efephoto.png.jpeg","898ddde9-b2cb-4c75-a489-b52643a37663photo.png.jpeg","Messenger_creation_014CA01B-8CBC-4000-805F-F5E5F368CED8.jpeg","Messenger_creation_286FF824-2E00-4874-A493-8A8D14D5050A.jpeg","Messenger_creation_29209475-A14B-409B-AC2F-D09FD6676913.jpeg","Messenger_creation_2B8EA76E-CAB8-4D00-9CCA-5A1EBCC4BB16.jpeg","Messenger_creation_2BD6E769-0023-4BF9-9AEB-7DB643C5FE39.jpeg","Messenger_creation_2D77EA2F-FCB1-4FCC-8C1F-874AE3F2C15D.jpeg","Messenger_creation_330066F9-44AA-4095-B965-EA2F79DE4325.jpeg","Messenger_creation_489285EA-E812-4F68-A097-D24DBC7966C2.jpeg","Messenger_creation_4B077636-0575-45F5-B96E-D7A8490CC462.jpeg","Messenger_creation_4DDA1D03-1C31-4C2F-BE87-A1A25BDA691A.jpeg","Messenger_creation_4E43BF85-23D6-4F1D-8F14-60EBDBA1F0F5.jpeg","Messenger_creation_5970DA0F-74D5-47EA-B5AF-73C5C0C7D6D9.jpeg","Messenger_creation_5AEDB406-DC4B-4D47-BE67-633F603D0F0A.jpeg","Messenger_creation_5F4F94FE-1DB3-425A-B02D-3EBAAFF671CD.jpeg","Messenger_creation_6004090B-0674-44ED-8250-EA4059690426.jpeg","Messenger_creation_64631871-E889-49E4-BC22-A16F620DD506.jpeg","Messenger_creation_6A04C091-B9F4-4EA3-AF79-6B8F0E4DD5B5.jpeg","Messenger_creation_7444084F-939A-4D21-9E78-6705C4E22C17.jpeg","Messenger_creation_7756C127-424B-4B9A-A353-B85FF89A2817.jpeg","Messenger_creation_78DDEB6B-BC81-41AF-B705-5265A507801B.jpeg","Messenger_creation_7C2C9758-2D20-471F-A6F4-E3BFDD17FEDB.jpeg","Messenger_creation_7EACB628-6939-4B63-91E0-00D88C682E5A.jpeg","Messenger_creation_7EF99DB9-A747-4155-9DED-386819D47746.jpeg","Messenger_creation_83DD8857-D777-4EC9-8068-AB7F413769D8.jpeg","Messenger_creation_85F6A52D-1853-494C-8146-FB38412FA214.jpeg","Messenger_creation_88A54CFE-BD5D-4410-8AF3-A55AE54427A3.jpeg","Messenger_creation_912399FC-5E53-4D22-930F-C8B31EB0CF8D.jpeg","Messenger_creation_919D01DB-683B-4015-87F6-D9D94974341F.jpeg","Messenger_creation_93D84B40-B4A1-4F57-9BBA-642DD6C49080.jpeg","Messenger_creation_9A1DFF62-DDD0-426E-9A1D-B189D9FF14D5.jpeg","Messenger_creation_9B6D7C18-47C5-46FB-B240-9FF6E7BD5100.jpeg","Messenger_creation_A1069BC5-7127-4FDD-B74D-DF5054D19325.jpeg","Messenger_creation_A175E20F-6078-4E2D-BA92-FA6185942EEE.jpeg","Messenger_creation_A4D0ACFD-0EA0-4C62-9BCC-592DA0B3FE39.jpeg","Messenger_creation_AB5B50B2-1FF0-4A98-892F-53F6C23B4E4D.jpeg","Messenger_creation_B6DC0BC3-4C28-4C8D-ABB0-01FA5F478F50.jpeg","Messenger_creation_C35B818E-3EA6-4BAF-BF8D-841E818AC2C7.jpeg","Messenger_creation_CAFD4632-85AE-49D6-A7EA-F2E111EE3F39.jpeg","Messenger_creation_CC662481-5BC4-4FF4-900D-A6B00F1002CA.jpeg","Messenger_creation_D9069516-8457-405E-9017-9E0E5F7C6D76.jpeg","Messenger_creation_DED2BA75-4484-4476-A5D8-9D65D4E3D8F9.jpeg","Messenger_creation_EB4F87B1-4FC8-4F0A-9585-81EB6B1A8BAB.jpeg","Messenger_creation_ED6CBE5F-69D9-477C-BC28-9F7B3B79D2AF.jpeg","Messenger_creation_F197D128-95F3-41EE-B4B2-A9CC846AF720.jpeg","e792467b-480d-4911-adc8-dc265bd88c16photo.png.jpeg"];
+    const envelopePhotos = [...memories].sort(() => Math.random() - 0.5).slice(0, 3);
+    const letterSlip = document.querySelector(".letter-slip");
+    envelopePhotos.forEach((filename, index) => {
+      const frame = document.createElement("span");
+      frame.className = "letter-slip-photo";
+      const photo = document.createElement("img");
+      photo.src = "our%20pic/" + encodeURIComponent(filename);
+      photo.alt = "";
+      photo.loading = "eager";
+      photo.decoding = "async";
+      frame.append(photo);
+      letterSlip.append(frame);
+    });
     memories.forEach((filename, index) => {
       const frame = document.createElement("figure");
       frame.className = "photo";
