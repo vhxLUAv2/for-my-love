@@ -114,6 +114,7 @@
     @keyframes flower-turn{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.question-flower{animation:none!important}}
 
+    .gallery-hidden{display:none!important}
     .gallery{width:100%;max-width:560px;margin:28px auto 8px;padding:34px 13px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:18px 12px;align-items:start;background:linear-gradient(135deg,#fffdf8,#f8f4eb);border:1px solid #e9e1d3;border-radius:5px;box-shadow:0 16px 38px #527ca31c;position:relative;isolation:isolate}
     .gallery:before{content:"";position:absolute;z-index:2;top:12px;left:50%;width:76px;height:19px;transform:translateX(-50%) rotate(-3deg);background:#c6def4b8;box-shadow:0 2px 5px #527ca31c}
     .gallery:after{content:"♡";position:absolute;right:13px;bottom:7px;color:#8aafd5;font-family:"Playfair Display",serif;font-size:1.4rem;transform:rotate(12deg)}
@@ -145,9 +146,15 @@
       <section class="section">
         <h2>Little moments</h2>
         <p class="gallery-note">A few photos, a few memories, and a little space for the moments worth keeping.</p>
-        <div class="gallery" id="gallery" aria-label="A bouquet of Polaroid-style photo memories"></div>
+        <div class="gallery" id="gallery" aria-label="A scrapbook of photo memories"></div>
+        <div class="actions">
+          <button class="choice" id="galleryToggle" aria-expanded="false">View all memories ↓</button>
+        </div>
+        <div class="actions" id="surprisePrompt">
+          <button class="choice primary" id="revealQuestion">One more thing… ♡</button>
+        </div>
       </section>
-      <section class="question">
+      <section class="question hidden" id="question">
         <div class="question-flower" aria-hidden="true">✿</div>
         <div class="question-kicker">A little wish, from my heart to yours</div>
         <h2>May I be the one who gets to court you, Angeline?</h2>
@@ -191,7 +198,22 @@
       photo.loading = "lazy";
       photo.decoding = "async";
       frame.append(photo);
+      if (index >= 6) frame.classList.add("gallery-hidden");
       gallery.append(frame);
+    });
+    const galleryToggle = document.getElementById("galleryToggle");
+    galleryToggle.addEventListener("click", () => {
+      const expanded = galleryToggle.getAttribute("aria-expanded") === "true";
+      gallery.querySelectorAll(".gallery-hidden").forEach(frame => frame.classList.toggle("hidden", expanded));
+      galleryToggle.setAttribute("aria-expanded", String(!expanded));
+      galleryToggle.textContent = expanded ? "View all memories ↓" : "Show less ↑";
+    });
+    document.getElementById("revealQuestion").addEventListener("click", () => {
+      document.getElementById("surprisePrompt").classList.add("hidden");
+      const question = document.getElementById("question");
+      question.classList.remove("hidden");
+      question.classList.add("content-in");
+      question.scrollIntoView({behavior:"smooth",block:"center"});
     });
     document.getElementById("openLetter").addEventListener("click", () => {
       const envelopeButton = document.getElementById("openLetter");
