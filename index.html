@@ -148,7 +148,7 @@
         <p class="gallery-note">A few photos, a few memories, and a little space for the moments worth keeping.</p>
         <div class="gallery" id="gallery" aria-label="A scrapbook of photo memories"></div>
         <div class="actions">
-          <button class="choice" id="galleryToggle" aria-expanded="false">View all memories ↓</button>
+          <button class="choice" id="galleryToggle" aria-expanded="false">View all photos ↓</button>
         </div>
         <div class="actions" id="surprisePrompt">
           <button class="choice primary" id="revealQuestion">One more thing… ♡</button>
@@ -198,7 +198,7 @@
       photo.loading = "lazy";
       photo.decoding = "async";
       frame.append(photo);
-      if (index >= 6) frame.classList.add("gallery-hidden");
+      if (index >= 6) frame.classList.add("gallery-hidden", "hidden");
       gallery.append(frame);
     });
     const galleryToggle = document.getElementById("galleryToggle");
@@ -206,7 +206,7 @@
       const expanded = galleryToggle.getAttribute("aria-expanded") === "true";
       gallery.querySelectorAll(".gallery-hidden").forEach(frame => frame.classList.toggle("hidden", expanded));
       galleryToggle.setAttribute("aria-expanded", String(!expanded));
-      galleryToggle.textContent = expanded ? "View all memories ↓" : "Show less ↑";
+      galleryToggle.textContent = expanded ? "View all photos ↓" : "Show less ↑";
     });
     document.getElementById("revealQuestion").addEventListener("click", () => {
       document.getElementById("surprisePrompt").classList.add("hidden");
