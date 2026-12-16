@@ -219,7 +219,10 @@
     const galleryToggle = document.getElementById("galleryToggle");
     galleryToggle.addEventListener("click", () => {
       const expanded = galleryToggle.getAttribute("aria-expanded") === "true";
-      gallery.querySelectorAll(".gallery-hidden").forEach(frame => frame.classList.toggle("hidden", expanded));
+      gallery.querySelectorAll(".gallery-hidden").forEach(frame => {
+        frame.classList.toggle("gallery-hidden", expanded);
+        frame.classList.toggle("hidden", expanded);
+      });
       galleryToggle.setAttribute("aria-expanded", String(!expanded));
       galleryToggle.textContent = expanded ? "View all photos ↓" : "Show less ↑";
     });
