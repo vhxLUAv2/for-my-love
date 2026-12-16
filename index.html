@@ -22,7 +22,6 @@
     .envelope-button:active{transform:scale(.97)}
     .envelope{position:relative;display:block;aspect-ratio:1.42;background:#9fc5ed;border-radius:12px;box-shadow:0 22px 55px #527ca333;overflow:visible}
     .letter-slip{position:absolute;z-index:1;left:12%;bottom:7%;width:76%;height:78%;padding:18px 10px;background:linear-gradient(145deg,#fffefa,#f7faff);border:1px solid #e4eaf1;border-radius:4px 4px 2px 2px;box-shadow:0 5px 16px #365d8428;color:#83a5c9;font-family:"Playfair Display",serif;font-style:italic;font-size:.78rem;opacity:0;transform:translateY(55%) rotate(-2deg);pointer-events:none}
-    .letter-slip:before{content:"♡";display:block;font-size:1.4rem;margin-bottom:7px;color:#8db4dd}
     .envelope-button.is-opening .letter-slip{animation:letter-emerge 1.05s cubic-bezier(.2,.75,.25,1) forwards}
     .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#c6e0fb,#8eb8e5);clip-path:polygon(0 0,50% 57%,100% 0)}
     .envelope:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(35deg,#a8cbed 50%,transparent 50%),linear-gradient(-35deg,#b8d7f5 50%,transparent 50%);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%)}
@@ -131,20 +130,12 @@
       <h1>Dear Angeline</h1>
       <p class="sub">I have something I'd like you to read. Take your time. ♡</p>
       <button class="envelope-button" id="openLetter" aria-label="Open your letter">
-        <span class="envelope"><span class="letter-slip" aria-hidden="true">A letter for you</span><span class="seal">♡</span></span>
+        <span class="envelope"><span class="letter-slip" aria-hidden="true"></span><span class="seal">♡</span></span>
       </button>
       <div class="tap">TAP THE ENVELOPE TO OPEN</div>
       <div class="footer">with love, Dom</div>
     </section>
     <section class="scene hidden" id="content">
-      <div class="eyebrow">A letter for you</div>
-      <div class="letter">
-        <h2>Dear Angeline,</h2>
-        <div class="letter-body">Your letter will go here.
-
-Dom will add his own words soon. ♡</div>
-        <div class="signature">— Dom</div>
-      </div>
       <section class="section">
         <h2>Little moments</h2>
         <p class="gallery-note">A few photos, a few memories, and a little space for the moments worth keeping.</p>
