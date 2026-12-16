@@ -281,11 +281,18 @@
         floatingPhotos.append(frame);
       });
     });
+    const lyricStarts = [0.39, 8.27, 14.01, 24.11, 32.05, 36.6, 44.25, 48.07, 57.1, 66.088, 72.03, 80.05, 83.9, 92.01];
+    const lyricEnds = [7.55, 14.01, 22.53, 31.54, 36.6, 42.63, 47.8, 56.99, 61.76, 69.508, 79.74, 83.9, 91.46, 95.18];
     document.getElementById("yesSong").addEventListener("timeupdate", event => {
-      const index = Math.min(Math.floor(event.currentTarget.currentTime / 3.2), lyricLines.length - 1);
+      const currentTime = event.currentTarget.currentTime;
+      let index = -1;
+      for (let lineIndex = 0; lineIndex < lyricStarts.length; lineIndex++) {
+        if (currentTime >= lyricStarts[lineIndex] && currentTime <= lyricEnds[lineIndex]) index = lineIndex;
+      }
       if (index === lastLyricIndex) return;
       lastLyricIndex = index;
       lyricLines.forEach((line, lineIndex) => line.classList.toggle("active", lineIndex === index));
+      if (index < 0) return;
       const lyricsPanel = document.querySelector(".lyrics-panel");
       const activeLine = lyricLines[index];
       lyricsPanel.scrollTo({
