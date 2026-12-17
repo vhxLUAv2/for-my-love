@@ -171,20 +171,35 @@
     @keyframes vinyl-spin{to{transform:rotate(360deg)}}
     @media(prefers-reduced-motion:reduce){.vinyl{animation:none!important}.lyric-line{transition:none!important}.floating-photo{animation:none!important}}
 
-    .journal-section{width:100%;max-width:560px;margin:42px auto 0;text-align:left}
-    .journal-title{text-align:center;margin:0 0 8px!important;color:#527fae}
-    .journal-intro{text-align:center;margin:0 auto 22px;max-width:390px;color:var(--muted);font-size:.9rem;line-height:1.8}
-    .journal-entry{padding:22px 16px 18px;background:linear-gradient(145deg,#fffefa,#f8f4eb);border:1px solid #e9e1d3;border-radius:5px;box-shadow:0 16px 38px #527ca31c;position:relative}
-    .journal-entry:before{content:"";position:absolute;top:10px;left:50%;width:68px;height:17px;transform:translateX(-50%) rotate(-3deg);background:#c6def4b8}
-    .journal-entry-date{display:block;margin:10px 0 7px;text-align:center;color:#8a9db1;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
-    .journal-entry h3{margin:0 0 17px;text-align:center;color:#527fae;font-family:"Playfair Display",serif;font-size:1.55rem;font-weight:500}
-    .journal-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-    .journal-photo{margin:0;padding:6px 6px 8px;background:#fff;border:1px solid #eee9df;box-shadow:0 5px 13px #394e6420;transform:rotate(var(--journal-tilt));}
-    .journal-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#edf6ff}
-    .journal-photo:nth-child(4n+1){grid-column:span 2;width:86%;justify-self:center}
-    .journal-photo:nth-child(4n+1) img{aspect-ratio:16/10}
-    @media(min-width:560px){.journal-entry{padding:26px 22px 22px}.journal-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.journal-photo:nth-child(4n+1){grid-column:span 2;width:90%}}
-    @media(max-width:380px){.journal-entry{padding:20px 11px 15px}.journal-photo-grid{gap:9px}.journal-photo{padding:5px 5px 7px}}
+    .journal-section{width:100%;max-width:560px;margin:42px auto 0;text-align:center}
+    .journal-title{margin:0 0 8px!important;color:#527fae}
+    .journal-intro{margin:0 auto 22px;max-width:390px;color:var(--muted);font-size:.9rem;line-height:1.8}
+    .journal-cover{position:relative;display:block;width:min(82%,330px);min-height:390px;margin:0 auto;padding:34px 24px;border:0;border-radius:5px 13px 13px 5px;background:linear-gradient(110deg,#557eaa 0,#6f9ac4 7%,#8fb5d8 8%,#739bc1 100%);color:#fff;box-shadow:8px 12px 0 #466b91,12px 22px 35px #42658b40;cursor:pointer;transform-origin:left center;transition:transform .7s cubic-bezier(.2,.75,.25,1),box-shadow .7s}
+    .journal-cover:before{content:"";position:absolute;inset:12px 12px 12px 22px;border:1px solid #ffffff80;border-radius:3px 8px 8px 3px;pointer-events:none}
+    .journal-cover:after{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:#ffffff45;box-shadow:4px 0 8px #29496840}
+    .journal-cover.opened{transform:perspective(1100px) rotateY(-105deg);box-shadow:2px 8px 0 #466b91,4px 14px 24px #42658b30;pointer-events:none}
+    .journal-cover-inner{position:relative;z-index:1;display:flex;min-height:320px;flex-direction:column;align-items:center;justify-content:center;gap:17px}
+    .journal-cover-flower{font-size:2.5rem;color:#e6f1ff}
+    .journal-cover-title{font-family:"Playfair Display",serif;font-size:2rem;line-height:1.25;font-style:italic}
+    .journal-cover-sub{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#e2effc}
+    .journal-cover-tap{margin-top:12px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#eaf4ff}
+    .journal-book{width:100%;max-width:500px;margin:0 auto;perspective:1400px}
+    .journal-book.hidden{display:none}
+    .journal-page{position:relative;min-height:440px;padding:22px 18px 18px;border:1px solid #e7dfd1;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e9e1d4 0,#fffdf8 5%,#fffdf8 100%);box-shadow:inset 8px 0 12px #887b6520,0 15px 35px #527ca326;transform-origin:left center;backface-visibility:hidden;transition:transform .48s cubic-bezier(.5,.05,.2,1);touch-action:pan-y;overflow:hidden}
+    .journal-page:before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1px;background:#e7caca}
+    .journal-page.turn-next{transform:rotateY(-14deg) rotateZ(-1deg)}
+    .journal-page.turn-prev{transform:rotateY(14deg) rotateZ(1deg)}
+    .journal-page-photo{display:block;width:100%;height:315px;object-fit:contain;background:#f2eee7;margin:12px auto 16px}
+    .journal-page-caption{margin:0 0 8px;color:#527fae;font-family:"Playfair Display",serif;font-size:1.45rem;font-weight:500}
+    .journal-page-note{margin:0;color:#8493a4;font-size:.82rem;line-height:1.7}
+    .journal-page-number{position:absolute;right:20px;bottom:12px;color:#a2a9b0;font-size:.7rem}
+    .journal-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px auto 0}
+    .journal-nav{width:42px;height:42px;border:1px solid #c8dced;border-radius:50%;background:#fff;color:#527fae;font-size:1.2rem;cursor:pointer}
+    .journal-nav:disabled{opacity:.35;cursor:default}
+    .journal-count{min-width:70px;color:#7890a9;font-size:.8rem;font-variant-numeric:tabular-nums}
+    .journal-hint{margin:10px 0 0;color:#93a5b8;font-size:.72rem}
+    @media(max-width:420px){.journal-cover{min-height:350px}.journal-cover-inner{min-height:280px}.journal-page{min-height:390px;padding:20px 14px 18px}.journal-page-photo{height:260px}}
+    @media(prefers-reduced-motion:reduce){.journal-cover,.journal-page{transition:none}}
   </style>
 </head>
 <body>
@@ -216,22 +231,23 @@
       <section class="journal-section" aria-labelledby="journalTitle">
         <h2 class="journal-title" id="journalTitle">Our Little Journal ♡</h2>
         <p class="journal-intro">A little collection of moments I want to keep close.</p>
-        <article class="journal-entry">
-          <span class="journal-entry-date">December 16, 2026</span>
-          <h3>A day worth keeping</h3>
-          <div class="journal-photo-grid">
-          <figure class="journal-photo" style="--journal-tilt:-2deg"><img src="journal/IMG20261216181838.jpg" alt="Journal photo 1" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:1deg"><img src="journal/IMG20261216181842.jpg" alt="Journal photo 2" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:2deg"><img src="journal/IMG20261216181845.jpg" alt="Journal photo 3" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:-1deg"><img src="journal/IMG20261216181845_01.jpg" alt="Journal photo 4" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:1deg"><img src="journal/IMG20261216181846.jpg" alt="Journal photo 5" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:-2deg"><img src="journal/IMG20261216181847.jpg" alt="Journal photo 6" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:2deg"><img src="journal/IMG20261216181848.jpg" alt="Journal photo 7" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:-1deg"><img src="journal/IMG20261216183500.jpg" alt="Journal photo 8" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:1deg"><img src="journal/IMG20261216183520.jpg" alt="Journal photo 9" loading="lazy" decoding="async"></figure>
-          <figure class="journal-photo" style="--journal-tilt:0deg"><img src="journal/IMG20261216183522.jpg" alt="Journal photo 10" loading="lazy" decoding="async"></figure>
+        <button class="journal-cover" id="journalCover" type="button" aria-label="Open Our Little Journal">
+          <span class="journal-cover-inner"><span class="journal-cover-flower">✿</span><span class="journal-cover-title">Our Little<br>Journal</span><span class="journal-cover-sub">Dom & Loveeeeyyyy</span><span class="journal-cover-flower">♡</span><span class="journal-cover-tap">Tap to open</span></span>
+        </button>
+        <div class="journal-book hidden" id="journalBook">
+          <article class="journal-page" id="journalPage">
+            <img class="journal-page-photo" id="journalPagePhoto" src="journal/IMG20261216181838.jpg" alt="A memory together" loading="lazy" decoding="async">
+            <h3 class="journal-page-caption" id="journalPageCaption">A day worth keeping</h3>
+            <p class="journal-page-note" id="journalPageNote">One little moment I want to remember.</p>
+            <span class="journal-page-number" id="journalPageNumber">01 / 10</span>
+          </article>
+          <div class="journal-controls">
+            <button class="journal-nav" id="journalPrev" type="button" aria-label="Previous page" disabled>‹</button>
+            <span class="journal-count" id="journalCount">1 / 10</span>
+            <button class="journal-nav" id="journalNext" type="button" aria-label="Next page">›</button>
           </div>
-        </article>
+          <p class="journal-hint">Swipe left or right to turn the pages</p>
+        </div>
       </section>
       <section class="question hidden" id="question">
         <div class="question-flower" aria-hidden="true">✿</div>
@@ -382,6 +398,58 @@
       });
       galleryToggle.setAttribute("aria-expanded", String(!expanded));
       galleryToggle.textContent = expanded ? "View all photos ↓" : "Show less ↑";
+    });
+    const journalPhotos = ["journal/IMG20261216181838.jpg","journal/IMG20261216181842.jpg","journal/IMG20261216181845.jpg","journal/IMG20261216181845_01.jpg","journal/IMG20261216181846.jpg","journal/IMG20261216181847.jpg","journal/IMG20261216181848.jpg","journal/IMG20261216183500.jpg","journal/IMG20261216183520.jpg","journal/IMG20261216183522.jpg"];
+    const journalCover = document.getElementById("journalCover");
+    const journalBook = document.getElementById("journalBook");
+    const journalPage = document.getElementById("journalPage");
+    const journalPagePhoto = document.getElementById("journalPagePhoto");
+    const journalPageNumber = document.getElementById("journalPageNumber");
+    const journalCount = document.getElementById("journalCount");
+    const journalPrev = document.getElementById("journalPrev");
+    const journalNext = document.getElementById("journalNext");
+    let journalIndex = 0;
+    let journalSwipeStart = null;
+    const updateJournalPage = () => {
+      journalPagePhoto.src = journalPhotos[journalIndex];
+      journalPagePhoto.alt = "Journal memory " + (journalIndex + 1);
+      journalPageNumber.textContent = String(journalIndex + 1).padStart(2,"0") + " / " + journalPhotos.length;
+      journalCount.textContent = (journalIndex + 1) + " / " + journalPhotos.length;
+      journalPrev.disabled = journalIndex === 0;
+      journalNext.disabled = journalIndex === journalPhotos.length - 1;
+    };
+    journalCover.addEventListener("click", () => {
+      journalCover.classList.add("opened");
+      window.setTimeout(() => {
+        journalCover.classList.add("hidden");
+        journalBook.classList.remove("hidden");
+        updateJournalPage();
+      }, 430);
+    });
+    const turnJournalPage = direction => {
+      const nextIndex = journalIndex + direction;
+      if (nextIndex < 0 || nextIndex >= journalPhotos.length || journalPage.classList.contains("turning")) return;
+      journalPage.classList.add("turning", direction > 0 ? "turn-next" : "turn-prev");
+      window.setTimeout(() => {
+        journalIndex = nextIndex;
+        updateJournalPage();
+        journalPage.classList.remove("turn-next","turn-prev","turning");
+      }, 230);
+    };
+    journalPrev.addEventListener("click", () => turnJournalPage(-1));
+    journalNext.addEventListener("click", () => turnJournalPage(1));
+    journalPage.addEventListener("touchstart", event => {
+      journalSwipeStart = event.changedTouches[0].clientX;
+    }, {passive:true});
+    journalPage.addEventListener("touchend", event => {
+      if (journalSwipeStart === null) return;
+      const distance = event.changedTouches[0].clientX - journalSwipeStart;
+      if (Math.abs(distance) > 45) turnJournalPage(distance < 0 ? 1 : -1);
+      journalSwipeStart = null;
+    }, {passive:true});
+    journalPage.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") turnJournalPage(1);
+      if (event.key === "ArrowLeft") turnJournalPage(-1);
     });
     document.getElementById("yes").addEventListener("click", () => {
       const song = document.getElementById("yesSong");
