@@ -22,7 +22,7 @@
     .envelope-button:active{transform:scale(.97)}
     .envelope{position:relative;display:block;aspect-ratio:1.42;background:#9fc5ed;border-radius:12px;box-shadow:0 22px 55px #527ca333;overflow:visible}
     .letter-slip{position:absolute;z-index:1;left:12%;bottom:7%;width:76%;height:78%;padding:18px 10px;background:linear-gradient(145deg,#fffefa,#f7faff);border:1px solid #e4eaf1;border-radius:4px 4px 2px 2px;box-shadow:0 5px 16px #365d8428;color:#83a5c9;font-family:"Playfair Display",serif;font-style:italic;font-size:.78rem;opacity:0;transform:translateY(55%) rotate(-2deg);pointer-events:none}
-    .envelope-button.is-opening .letter-slip{animation:letter-emerge 1.05s cubic-bezier(.2,.75,.25,1) forwards}
+    .envelope-button.is-opening .letter-slip{animation:letter-emerge 1.35s cubic-bezier(.22,.72,.18,1) forwards}
     .letter-slip-photo{position:absolute;top:25%;width:28%;padding:4px 4px 11px;background:#fffefa;border:1px solid #eee9df;box-shadow:0 3px 8px #365d8428}
     .letter-slip-photo:nth-child(1){left:6%;transform:rotate(-9deg)}
     .letter-slip-photo:nth-child(2){left:36%;top:19%;transform:rotate(3deg)}
@@ -49,10 +49,10 @@
     .photo:nth-child(3n+2){margin-top:14px}.photo:nth-child(4n){margin-top:5px}.photo:hover{transform:rotate(0deg) translateY(-5px) scale(1.04);box-shadow:0 14px 30px #527ca344}
     .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#edf6ff}
     .photo-caption{display:block;margin-top:7px;color:#8a9db1;font-family:"Playfair Display",serif;font-size:.68rem;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-    .envelope:before{transform-origin:top center;transition:transform .65s cubic-bezier(.2,.75,.25,1);backface-visibility:hidden;z-index:3}
+    .envelope:before{transform-origin:top center;transition:transform .9s cubic-bezier(.22,.72,.18,1);backface-visibility:hidden;z-index:3}
     .envelope-button.is-opening .envelope:before{transform:rotateX(180deg)}
-    .opening-out{animation:opening-out .55s ease forwards}
-    .content-in{animation:content-in .8s cubic-bezier(.2,.75,.25,1) both}
+    .opening-out{animation:opening-out .75s cubic-bezier(.4,0,.2,1) forwards}
+    .content-in{animation:content-in 1.05s cubic-bezier(.16,1,.3,1) both}
     @keyframes photo-arrive{from{opacity:0;transform:translateY(28px) rotate(calc(var(--tilt) - 8deg)) scale(.92)}to{opacity:1;transform:translateY(0) rotate(var(--tilt)) scale(1)}}
     @keyframes letter-emerge{0%{opacity:0;transform:translateY(55%) rotate(-2deg)}18%{opacity:1}72%{transform:translateY(-72%) rotate(1deg)}100%{opacity:1;transform:translateY(-64%) rotate(0deg)}}
     @keyframes opening-out{to{opacity:0;transform:translateY(-12px) scale(.98)}}
@@ -174,7 +174,7 @@
     .journal-section{width:100%;max-width:560px;margin:42px auto 0;text-align:center}
     .journal-title{margin:0 0 8px!important;color:#527fae}
     .journal-intro{margin:0 auto 22px;max-width:390px;color:var(--muted);font-size:.9rem;line-height:1.8}
-    .journal-cover{position:relative;display:block;width:min(82%,330px);min-height:390px;margin:0 auto;padding:34px 24px;border:0;border-radius:5px 13px 13px 5px;background:linear-gradient(110deg,#557eaa 0,#6f9ac4 7%,#8fb5d8 8%,#739bc1 100%);color:#fff;box-shadow:8px 12px 0 #466b91,12px 22px 35px #42658b40;cursor:pointer;transform-origin:left center;transition:transform .7s cubic-bezier(.2,.75,.25,1),box-shadow .7s}
+    .journal-cover{position:relative;display:block;width:min(82%,330px);min-height:390px;margin:0 auto;padding:34px 24px;border:0;border-radius:5px 13px 13px 5px;background:linear-gradient(110deg,#557eaa 0,#6f9ac4 7%,#8fb5d8 8%,#739bc1 100%);color:#fff;box-shadow:8px 12px 0 #466b91,12px 22px 35px #42658b40;cursor:pointer;transform-origin:left center;backface-visibility:hidden;will-change:transform;transition:transform .95s cubic-bezier(.22,.72,.18,1),box-shadow .95s cubic-bezier(.22,.72,.18,1)}
     .journal-cover:before{content:"";position:absolute;inset:12px 12px 12px 22px;border:1px solid #ffffff80;border-radius:3px 8px 8px 3px;pointer-events:none}
     .journal-cover:after{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:#ffffff45;box-shadow:4px 0 8px #29496840}
     .journal-cover.opened{transform:perspective(1100px) rotateY(-105deg);box-shadow:2px 8px 0 #466b91,4px 14px 24px #42658b30;pointer-events:none}
@@ -183,9 +183,9 @@
     .journal-cover-title{font-family:"Playfair Display",serif;font-size:2rem;line-height:1.25;font-style:italic}
     .journal-cover-sub{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#e2effc}
     .journal-cover-tap{margin-top:12px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#eaf4ff}
-    .journal-book{width:100%;max-width:500px;margin:0 auto;perspective:1400px}
+    .journal-book{width:100%;max-width:500px;margin:0 auto;perspective:1800px}
     .journal-book.hidden{display:none}
-    .journal-page{position:relative;min-height:440px;padding:22px 18px 18px;border:1px solid #e7dfd1;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e9e1d4 0,#fffdf8 5%,#fffdf8 100%);box-shadow:inset 8px 0 12px #887b6520,0 15px 35px #527ca326;transform-origin:left center;backface-visibility:hidden;transition:transform .48s cubic-bezier(.5,.05,.2,1);touch-action:pan-y;overflow:hidden}
+    .journal-page{position:relative;min-height:440px;padding:22px 18px 18px;border:1px solid #e7dfd1;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e9e1d4 0,#fffdf8 5%,#fffdf8 100%);box-shadow:inset 8px 0 12px #887b6520,0 15px 35px #527ca326;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform;transition:transform .82s cubic-bezier(.22,.72,.18,1);touch-action:pan-y;overflow:hidden}
     .journal-page:before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1px;background:#e7caca}
     .journal-page.turn-next{transform:rotateY(-180deg)}
     .journal-page.turn-prev{transform:rotateY(180deg)}
@@ -424,7 +424,7 @@
         journalCover.classList.add("hidden");
         journalBook.classList.remove("hidden");
         updateJournalPage();
-      }, 430);
+      }, 780);
     });
     const turnJournalPage = direction => {
       const nextIndex = journalIndex + direction;
@@ -434,7 +434,7 @@
         journalIndex = nextIndex;
         updateJournalPage();
         journalPage.classList.remove("turn-next","turn-prev","turning");
-      }, 230);
+      }, 410);
     };
     journalPrev.addEventListener("click", () => turnJournalPage(-1));
     journalNext.addEventListener("click", () => turnJournalPage(1));
@@ -490,14 +490,14 @@
     document.getElementById("openLetter").addEventListener("click", () => {
       const envelopeButton = document.getElementById("openLetter");
       envelopeButton.classList.add("is-opening");
-      window.setTimeout(() => opening.classList.add("opening-out"), 900);
+      window.setTimeout(() => opening.classList.add("opening-out"), 1150);
       window.setTimeout(() => {
         opening.classList.add("hidden");
         opening.classList.remove("opening-out");
         content.classList.remove("hidden");
         content.classList.add("content-in");
         window.scrollTo({top:0,behavior:"smooth"});
-      }, 1450);
+      }, 1900);
     });
   </script>
 </body>
